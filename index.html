@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Iván Jiménez — Especialista en IA para Empresas · AI Engineer</title>
+<meta name="description" content="Especialista en IA para empresas: SaaS en producción, agentes IA, automatización, RAG e integraciones. Lugo · Galicia · Remoto.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0a0c10; --bg2:#0f1319; --card:#12161e; --card2:#161b25;
+    --line:rgba(255,255,255,.07); --line2:rgba(255,255,255,.13);
+    --txt:#e8ecf3; --mut:#9aa5b5; --dim:#67718290;
+    --acc:#4de3c1; --acc2:#7c8cff; --grad:linear-gradient(135deg,#4de3c1,#7c8cff);
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{background:var(--bg);color:var(--txt);font-family:'Inter',system-ui,sans-serif;line-height:1.6;overflow-x:hidden}
+  ::selection{background:#4de3c14d}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+  h1,h2,h3{font-family:'Space Grotesk',sans-serif;letter-spacing:-.02em}
+
+  /* fondo */
+  .bgfx{position:fixed;inset:0;z-index:-1;background:
+    radial-gradient(600px 400px at 85% -5%, #7c8cff14, transparent 60%),
+    radial-gradient(700px 500px at -10% 30%, #4de3c10f, transparent 60%);
+  }
+  .bgfx::after{content:"";position:absolute;inset:0;
+    background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);
+    background-size:56px 56px;mask-image:radial-gradient(ellipse 90% 60% at 50% 0%,#000 30%,transparent 75%);opacity:.5}
+
+  /* hero */
+  header{padding:96px 0 56px}
+  .tag{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line2);border-radius:99px;
+    padding:6px 14px;font-size:.8rem;color:var(--mut);margin-bottom:28px;background:#ffffff08}
+  .tag .dot{width:7px;height:7px;border-radius:50%;background:var(--acc);box-shadow:0 0 10px var(--acc)}
+  h1{font-size:clamp(2.4rem,6vw,4.2rem);line-height:1.05;font-weight:700}
+  h1 .grad{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .sub{margin-top:18px;font-size:clamp(1.05rem,2vw,1.3rem);color:var(--mut);max-width:640px}
+  .sub b{color:var(--txt);font-weight:600}
+  .lema{margin-top:14px;font-family:'Space Grotesk';font-size:1.05rem;color:var(--acc)}
+  .cta{margin-top:34px;display:flex;gap:14px;flex-wrap:wrap}
+  .btn{display:inline-flex;align-items:center;gap:9px;padding:13px 24px;border-radius:12px;font-weight:600;
+    font-size:.95rem;text-decoration:none;transition:.2s;border:1px solid transparent}
+  .btn.p{background:var(--grad);color:#0a0c10}
+  .btn.p:hover{transform:translateY(-2px);box-shadow:0 10px 30px #4de3c133}
+  .btn.s{border-color:var(--line2);color:var(--txt);background:#ffffff08}
+  .btn.s:hover{border-color:var(--acc);color:var(--acc)}
+
+  /* stats */
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:64px 0 0}
+  .stat{border:1px solid var(--line);border-radius:16px;padding:22px 20px;background:var(--card)}
+  .stat b{display:block;font-family:'Space Grotesk';font-size:2rem;font-weight:700;background:var(--grad);
+    -webkit-background-clip:text;background-clip:text;color:transparent}
+  .stat span{font-size:.85rem;color:var(--mut)}
+
+  section{padding:72px 0 8px}
+  .kicker{font-size:.8rem;letter-spacing:.18em;text-transform:uppercase;color:var(--acc);font-weight:600}
+  h2{font-size:clamp(1.7rem,3.5vw,2.4rem);margin:10px 0 8px}
+  .lead{color:var(--mut);max-width:620px;margin-bottom:38px}
+
+  /* proyectos destacados */
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+  .card{border:1px solid var(--line);border-radius:18px;padding:28px;background:var(--card);
+    position:relative;overflow:hidden;transition:.25s}
+  .card:hover{transform:translateY(-4px);border-color:var(--line2);background:var(--card2)}
+  .card::before{content:"";position:absolute;top:0;left:0;right:0;height:2px;background:var(--grad);opacity:0;transition:.25s}
+  .card:hover::before{opacity:1}
+  .chead{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:12px}
+  .card h3{font-size:1.25rem}
+  .badge{flex-shrink:0;font-size:.68rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;
+    padding:5px 11px;border-radius:99px;white-space:nowrap}
+  .b-prod{background:#4de3c11a;color:var(--acc);border:1px solid #4de3c140}
+  .b-cli{background:#7c8cff1a;color:#a5b0ff;border:1px solid #7c8cff40}
+  .b-demo{background:#ffb54d1a;color:#ffc97d;border:1px solid #ffb54d40}
+  .card p{color:var(--mut);font-size:.93rem;margin-bottom:18px}
+  .chips{display:flex;flex-wrap:wrap;gap:7px}
+  .chip{font-size:.74rem;color:var(--mut);border:1px solid var(--line2);border-radius:8px;padding:4px 10px;background:#ffffff06}
+  .card a.demo{display:inline-flex;align-items:center;gap:6px;margin-top:16px;color:var(--acc);font-weight:600;font-size:.9rem;text-decoration:none}
+  .card a.demo:hover{text-decoration:underline}
+
+  /* más proyectos */
+  .mini-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+  .mini{border:1px solid var(--line);border-radius:14px;padding:18px;background:var(--card);transition:.2s}
+  .mini:hover{border-color:var(--line2);background:var(--card2)}
+  .mini b{display:block;font-family:'Space Grotesk';font-size:.98rem;margin-bottom:4px}
+  .mini span{font-size:.82rem;color:var(--mut)}
+
+  /* stack */
+  .stack-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+  .sblock{border:1px solid var(--line);border-radius:18px;padding:26px;background:var(--card)}
+  .sblock h3{font-size:1.02rem;margin-bottom:14px;color:var(--acc)}
+  .sblock .chips .chip{color:var(--txt)}
+
+  /* certs */
+  .certs{border:1px solid var(--line);border-radius:20px;background:var(--card);padding:34px}
+  .certs .top{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;margin-bottom:20px}
+  .certs .top b{font-family:'Space Grotesk';font-size:2.4rem;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .certs .top span{color:var(--mut)}
+  .clist{display:grid;grid-template-columns:repeat(2,1fr);gap:9px 24px}
+  .clist div{font-size:.9rem;color:var(--mut);padding-left:20px;position:relative}
+  .clist div::before{content:"✓";position:absolute;left:0;color:var(--acc);font-weight:700}
+  .cnote{margin-top:18px;font-size:.83rem;color:var(--dim)}
+
+  /* contacto */
+  .contact{margin:80px 0;border:1px solid var(--line2);border-radius:24px;padding:56px 40px;text-align:center;
+    background:radial-gradient(400px 200px at 50% 0%,#4de3c112,transparent 70%),var(--card)}
+  .contact h2{margin-bottom:10px}
+  .contact p{color:var(--mut);margin-bottom:28px}
+  footer{padding:32px 0 44px;color:var(--dim);font-size:.83rem;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+
+  @media(max-width:820px){
+    .grid,.stack-grid,.clist{grid-template-columns:1fr}
+    .mini-grid{grid-template-columns:1fr 1fr}
+    .stats{grid-template-columns:1fr 1fr}
+    header{padding:64px 0 40px}
+  }
+  @media(max-width:520px){.mini-grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="bgfx"></div>
+
+<header class="wrap">
+  <div class="tag"><span class="dot"></span> Disponible — remoto o Galicia</div>
+  <h1>Iván Jiménez<br><span class="grad">IA para empresas</span></h1>
+  <p class="sub"><b>Especialista en IA aplicada · AI Engineer.</b> Diseño, construyo y despliego sistemas con IA que producen resultado de negocio: SaaS completos, agentes, automatización, RAG e integraciones.</p>
+  <p class="lema">// No investigo IA. La pongo a producir.</p>
+  <div class="cta">
+    <a class="btn p" href="mailto:ivanjimenez1002@gmail.com">Contactar →</a>
+    <a class="btn s" href="#proyectos">Ver proyectos</a>
+  </div>
+
+  <div class="stats">
+    <div class="stat"><b>4</b><span>SaaS en producción</span></div>
+    <div class="stat"><b>20+</b><span>proyectos entregados</span></div>
+    <div class="stat"><b>11</b><span>certificaciones Anthropic</span></div>
+    <div class="stat"><b>230+</b><span>agentes IA operados</span></div>
+  </div>
+</header>
+
+<section id="proyectos" class="wrap">
+  <div class="kicker">Trabajo destacado</div>
+  <h2>Productos construidos de extremo a extremo</h2>
+  <p class="lead">De la idea al deploy: backend, frontend, pagos, infra y la capa de IA. Todo lo de abajo está funcionando hoy.</p>
+
+  <div class="grid">
+    <div class="card">
+      <div class="chead"><h3>Apptheria — ERP/CRM multi-tenant</h3><span class="badge b-prod">En producción</span></div>
+      <p>Gestión integral de agencia: CRM, pipeline, proyectos, facturación con PDF legal, contabilidad con IVA trimestral y KPIs. Multi-tenant desde el diseño. 313 tests en verde.</p>
+      <div class="chips"><span class="chip">AWS SST v4</span><span class="chip">Aurora PostgreSQL</span><span class="chip">Cognito</span><span class="chip">Lambdas</span><span class="chip">Drizzle</span><span class="chip">React</span></div>
+    </div>
+
+    <div class="card">
+      <div class="chead"><h3>KATANA — marketplace SaaS de barberías</h3><span class="badge b-prod">En producción</span></div>
+      <p>Reserva y pago online multi-barbería: cada negocio cobra en su propia cuenta y la plataforma retiene comisión + suscripción. IVA automático, facturación en español y flujo de retención de cancelaciones.</p>
+      <div class="chips"><span class="chip">Next.js</span><span class="chip">Amplify Gen 2</span><span class="chip">DynamoDB</span><span class="chip">Flutter</span><span class="chip">Stripe Connect</span><span class="chip">Stripe Tax</span></div>
+    </div>
+
+    <div class="card">
+      <div class="chead"><h3>Menúlux — SaaS de cartas digitales</h3><span class="badge b-prod">En producción</span></div>
+      <p>Alta self-service para restaurantes: carta interactiva personalizable, QR de mesa imprimible, panel de gestión y suscripción con prueba gratuita. Construido y desplegado de cero.</p>
+      <div class="chips"><span class="chip">Next.js</span><span class="chip">Stripe</span><span class="chip">PostgreSQL</span><span class="chip">S3</span><span class="chip">AWS</span></div>
+    </div>
+
+    <div class="card">
+      <div class="chead"><h3>SaaS legal con IA</h3><span class="badge b-prod">En producción</span></div>
+      <p>Plataforma de gestión para el sector legal con IA integrada (proyecto con socio). Desarrollo full-stack e integración de la capa de inteligencia sobre datos reales de despacho.</p>
+      <div class="chips"><span class="chip">Next.js 14</span><span class="chip">Express</span><span class="chip">Prisma</span><span class="chip">PostgreSQL</span><span class="chip">Redis</span><span class="chip">OpenAI</span></div>
+    </div>
+
+    <div class="card">
+      <div class="chead"><h3>EstateFlow — CRM inmobiliario con IA</h3><span class="badge b-cli">Entregado a cliente</span></div>
+      <p>CRM multitenant para grupo inmobiliario: leads, tareas, reuniones y una capa de IA transversal que asiste en toda la aplicación. Entregado, cobrado y en uso real.</p>
+      <div class="chips"><span class="chip">Next.js</span><span class="chip">Multitenancy</span><span class="chip">IA transversal</span><span class="chip">Automatizaciones</span></div>
+    </div>
+
+    <div class="card">
+      <div class="chead"><h3>CRM operado por IA (servidor MCP propio)</h3><span class="badge b-prod">Uso diario</span></div>
+      <p>CRM completo de agencia conectado a Claude mediante un servidor MCP construido a medida: 150+ herramientas para gestionar leads, tareas, finanzas y proyectos en lenguaje natural.</p>
+      <div class="chips"><span class="chip">MCP</span><span class="chip">Claude API</span><span class="chip">Agentes</span><span class="chip">OAuth2/M2M</span><span class="chip">AWS</span></div>
+    </div>
+
+    <div class="card">
+      <div class="chead"><h3>Pipeline de vídeo generado con IA</h3><span class="badge b-cli">Entregado a cliente</span></div>
+      <p>Timelapses fotorrealistas de obra (piscinas) para una productora de TV, emitidos en canales premium: generación de fotogramas clave, interpolación por API y montaje programático. Pipeline propio, repetible y documentado.</p>
+      <div class="chips"><span class="chip">API Kling</span><span class="chip">Gemini/Imagen</span><span class="chip">Remotion</span><span class="chip">ffmpeg</span><span class="chip">Python</span></div>
+    </div>
+
+    <div class="card">
+      <div class="chead"><h3>Carta digital interactiva</h3><span class="badge b-demo">Demo pública</span></div>
+      <p>Carta de restaurante con pase de página realista, ficha por plato, iconos de alérgenos con aviso legal (UE 1169/2011) y despliegue a URL pública con QR. En producción para un restaurante real.</p>
+      <div class="chips"><span class="chip">JS</span><span class="chip">StPageFlip</span><span class="chip">GitHub Pages</span><span class="chip">QR</span></div>
+      <a class="demo" href="https://aetheriaagency.github.io/carta-demo/" target="_blank" rel="noopener">Ver demo en vivo ↗</a>
+    </div>
+  </div>
+</section>
+
+<section class="wrap">
+  <div class="kicker">Más trabajo</div>
+  <h2>Proyectos de cliente y herramientas</h2>
+  <p class="lead">Nombres de clientes disponibles en entrevista — aquí, por sector.</p>
+  <div class="mini-grid">
+    <div class="mini"><b>CRM para concesionario</b><span>Gestión comercial de vehículos y clientes</span></div>
+    <div class="mini"><b>Gestión y asistente para spa</b><span>Reservas + asistente de atención (2 centros)</span></div>
+    <div class="mini"><b>Seguimiento para óptica</b><span>Control de pedidos y clientes</span></div>
+    <div class="mini"><b>Catálogo para ferretería</b><span>Catálogo digital de producto</span></div>
+    <div class="mini"><b>Captador inmobiliario</b><span>Captación y cualificación de propietarios</span></div>
+    <div class="mini"><b>ClinicFlow</b><span>Gestión de clínicas con IA</span></div>
+    <div class="mini"><b>Catálogo web para joyería</b><span>App de catálogo con panel, en MRR</span></div>
+    <div class="mini"><b>Chatbots Instagram / Telegram</b><span>Bots conversacionales 24/7, también en hardware Android propio</span></div>
+    <div class="mini"><b>Scrapers de leads</b><span>Extracción y cualificación: portales inmobiliarios, contactos B2B</span></div>
+    <div class="mini"><b>Kits de auditoría con agentes</b><span>SEO, Meta Ads y negocio — auditorías 360 que detectan agujeros de 70-120k€/año</span></div>
+    <div class="mini"><b>44 dossiers IA para industria</b><span>Análisis empresa a empresa de automatizaciones aplicables</span></div>
+    <div class="mini"><b>Web corporativa + SEO técnico</b><span>Sitemap, schema, blog y legales completos</span></div>
+  </div>
+</section>
+
+<section class="wrap">
+  <div class="kicker">Stack</div>
+  <h2>Lo que manejo a diario</h2>
+  <p class="lead">&nbsp;</p>
+  <div class="stack-grid">
+    <div class="sblock">
+      <h3>IA en producción</h3>
+      <div class="chips"><span class="chip">Claude API</span><span class="chip">Claude Code</span><span class="chip">MCP (servidores propios)</span><span class="chip">Agentes</span><span class="chip">RAG</span><span class="chip">OpenAI</span><span class="chip">Amazon Bedrock</span><span class="chip">Vertex AI</span><span class="chip">Prompt engineering</span></div>
+    </div>
+    <div class="sblock">
+      <h3>Backend & Cloud</h3>
+      <div class="chips"><span class="chip">AWS serverless</span><span class="chip">Lambda</span><span class="chip">Amplify Gen 2</span><span class="chip">SST</span><span class="chip">Cognito</span><span class="chip">Aurora/RDS</span><span class="chip">DynamoDB</span><span class="chip">S3</span><span class="chip">Node/Express</span><span class="chip">Python</span></div>
+    </div>
+    <div class="sblock">
+      <h3>Producto & Web</h3>
+      <div class="chips"><span class="chip">Next.js / React</span><span class="chip">Flutter</span><span class="chip">Stripe (subs, Tax, Connect)</span><span class="chip">Prisma / Drizzle</span><span class="chip">PostgreSQL</span><span class="chip">Redis</span><span class="chip">CI/CD GitHub</span></div>
+    </div>
+    <div class="sblock">
+      <h3>Automatización</h3>
+      <div class="chips"><span class="chip">Bots Telegram/Instagram</span><span class="chip">Composio (Gmail/WhatsApp)</span><span class="chip">Scraping</span><span class="chip">n8n</span><span class="chip">Generación imagen/vídeo (Kling, Gemini)</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="wrap">
+  <div class="kicker">Formación</div>
+  <h2>Certificaciones</h2>
+  <p class="lead">&nbsp;</p>
+  <div class="certs">
+    <div class="top"><b>11</b><span><b style="color:var(--txt)">certificados oficiales de Anthropic Academy</b> — el fabricante de Claude</span></div>
+    <div class="clist">
+      <div>Claude with the Anthropic API</div>
+      <div>Introduction to Model Context Protocol</div>
+      <div>Model Context Protocol: Advanced Topics</div>
+      <div>Claude Code 101</div>
+      <div>Claude Code in Action</div>
+      <div>Claude with Amazon Bedrock</div>
+      <div>Claude with Google Vertex AI</div>
+      <div>Claude Platform 101</div>
+      <div>Claude 101</div>
+      <div>Introduction to Claude Cowork</div>
+      <div>AI Fluency: Framework &amp; Foundations</div>
+    </div>
+    <p class="cnote">AI Fluency avalado por University College Cork, Ringling College y la Higher Education Authority. Verificables bajo petición.</p>
+  </div>
+</section>
+
+<div class="wrap">
+  <div class="contact" id="contacto">
+    <h2>¿Tu empresa quiere IA que funcione?</h2>
+    <p>Monto un prototipo funcional en días, no en trimestres. Hablemos.</p>
+    <div class="cta" style="justify-content:center">
+      <a class="btn p" href="mailto:ivanjimenez1002@gmail.com">ivanjimenez1002@gmail.com</a>
+    </div>
+  </div>
+</div>
+
+<footer class="wrap">
+  <span>© 2026 Iván Jiménez · Lugo, Galicia</span>
+  <span>Hecho a mano — y con IA, claro.</span>
+</footer>
+</body>
+</html>
