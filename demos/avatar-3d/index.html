@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AetherIA – AetheriaBot 3D</title>
+
+  <!-- model-viewer: handles Draco + WebP out of the box -->
+  <script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/3.5.0/model-viewer.min.js"></script>
+
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg: #05070f;
+      --surface: #0d1121;
+      --accent: #7b5cff;
+      --accent2: #00d4ff;
+      --text: #e8eaf6;
+      --muted: #5a6080;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Segoe UI', system-ui, sans-serif;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 2rem 1rem;
+      overflow-x: hidden;
+    }
+
+    /* Fondo animado sutil */
+    body::before {
+      content: '';
+      position: fixed; inset: 0;
+      background:
+        radial-gradient(ellipse 60% 40% at 20% 50%, rgba(123,92,255,.12) 0%, transparent 70%),
+        radial-gradient(ellipse 50% 40% at 80% 50%, rgba(0,212,255,.08) 0%, transparent 70%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .wrapper {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      max-width: 860px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 1.5rem;
+    }
+
+    /* Badge */
+    .badge {
+      font-size: .72rem;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+      color: var(--accent2);
+      border: 1px solid rgba(0,212,255,.35);
+      border-radius: 999px;
+      padding: .3rem .9rem;
+      background: rgba(0,212,255,.06);
+    }
+
+    h1 {
+      font-size: clamp(2rem, 5vw, 3.2rem);
+      font-weight: 800;
+      letter-spacing: -.02em;
+      text-align: center;
+      background: linear-gradient(135deg, #fff 30%, var(--accent2) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    p.subtitle {
+      color: var(--muted);
+      font-size: .95rem;
+      text-align: center;
+      max-width: 480px;
+      line-height: 1.6;
+    }
+
+    /* Contenedor del modelo */
+    .viewer-wrap {
+      width: 100%;
+      max-width: 600px;
+      aspect-ratio: 1 / 1;
+      background: var(--surface);
+      border-radius: 24px;
+      border: 1px solid rgba(123,92,255,.25);
+      overflow: hidden;
+      box-shadow:
+        0 0 0 1px rgba(255,255,255,.04),
+        0 40px 80px -20px rgba(0,0,0,.7),
+        inset 0 1px 0 rgba(255,255,255,.06);
+      position: relative;
+    }
+
+    model-viewer {
+      width: 100%;
+      height: 100%;
+      background: transparent;
+      --progress-bar-color: var(--accent);
+      --progress-bar-height: 3px;
+    }
+
+    /* Spinner personalizado mientras carga */
+    model-viewer::part(default-progress-bar) {
+      height: 3px;
+      background: linear-gradient(90deg, var(--accent), var(--accent2));
+      border-radius: 999px;
+    }
+
+    /* Overlay de carga */
+    .loading-overlay {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 1rem;
+      background: var(--surface);
+      border-radius: 24px;
+      transition: opacity .5s ease, visibility .5s;
+      z-index: 10;
+    }
+    .loading-overlay.hidden {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+    .spinner {
+      width: 48px; height: 48px;
+      border-radius: 50%;
+      border: 3px solid rgba(123,92,255,.2);
+      border-top-color: var(--accent);
+      animation: spin .8s linear infinite;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    .loading-overlay span {
+      font-size: .8rem;
+      color: var(--muted);
+      letter-spacing: .05em;
+    }
+
+    /* Instrucciones */
+    .hints {
+      display: flex;
+      gap: 1.5rem;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+    .hint {
+      display: flex;
+      align-items: center;
+      gap: .45rem;
+      font-size: .78rem;
+      color: var(--muted);
+    }
+    .hint-icon {
+      width: 28px; height: 28px;
+      border-radius: 8px;
+      background: rgba(255,255,255,.05);
+      border: 1px solid rgba(255,255,255,.08);
+      display: flex; align-items: center; justify-content: center;
+      font-size: .9rem;
+    }
+
+    /* Stats */
+    .stats {
+      display: flex;
+      gap: 1px;
+      background: rgba(255,255,255,.06);
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid rgba(255,255,255,.06);
+    }
+    .stat {
+      padding: .6rem 1.2rem;
+      background: var(--surface);
+      text-align: center;
+      flex: 1;
+    }
+    .stat:not(:last-child) { border-right: 1px solid rgba(255,255,255,.06); }
+    .stat-val {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--accent2);
+    }
+    .stat-lbl {
+      font-size: .65rem;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: .08em;
+      margin-top: .15rem;
+    }
+
+    /* AR button */
+    .ar-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: .5rem;
+      background: linear-gradient(135deg, var(--accent), #5a3de8);
+      color: #fff;
+      border: none;
+      border-radius: 12px;
+      padding: .65rem 1.5rem;
+      font-size: .85rem;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+      transition: opacity .2s, transform .2s;
+    }
+    .ar-btn:hover { opacity: .88; transform: translateY(-1px); }
+  </style>
+</head>
+<body>
+<div class="wrapper">
+
+  <span class="badge">AetherIA Agency · 3D Viewer</span>
+
+  <h1>AetheriaBot</h1>
+  <p class="subtitle">Modelo 3D optimizado para web · Draco compression · WebP textures</p>
+
+  <!-- Viewer -->
+  <div class="viewer-wrap">
+    <div class="loading-overlay" id="overlay">
+      <div class="spinner"></div>
+      <span>Cargando modelo…</span>
+    </div>
+
+    <model-viewer
+      id="bot"
+      src="aetheriabot_optimized.glb"
+      alt="AetheriaBot 3D model"
+      auto-rotate
+      auto-rotate-delay="0"
+      rotation-per-second="20deg"
+      camera-controls
+      touch-action="pan-y"
+      shadow-intensity="1.2"
+      shadow-softness="0.8"
+      environment-image="neutral"
+      exposure="1.1"
+      ar
+      ar-modes="webxr scene-viewer quick-look"
+    >
+      <button slot="ar-button" class="ar-btn">
+        📱 Ver en AR
+      </button>
+    </model-viewer>
+  </div>
+
+  <!-- Hints -->
+  <div class="hints">
+    <div class="hint">
+      <div class="hint-icon">🖱</div>
+      Arrastrar para rotar
+    </div>
+    <div class="hint">
+      <div class="hint-icon">⚲</div>
+      Scroll para zoom
+    </div>
+    <div class="hint">
+      <div class="hint-icon">📱</div>
+      AR en móvil
+    </div>
+  </div>
+
+  <!-- Stats -->
+  <div class="stats">
+    <div class="stat">
+      <div class="stat-val">813 KB</div>
+      <div class="stat-lbl">Tamaño web</div>
+    </div>
+    <div class="stat">
+      <div class="stat-val">70K</div>
+      <div class="stat-lbl">Vértices</div>
+    </div>
+    <div class="stat">
+      <div class="stat-lbl" style="font-size:.7rem; margin-top:.5rem">Original: 29 MB / 347K vértices</div>
+    </div>
+  </div>
+
+</div>
+
+<script>
+  const viewer = document.getElementById('bot');
+  const overlay = document.getElementById('overlay');
+
+  viewer.addEventListener('load', () => {
+    overlay.classList.add('hidden');
+  });
+
+  // Fallback: hide after 8s even if event is missed
+  setTimeout(() => overlay.classList.add('hidden'), 8000);
+</script>
+</body>
+</html>

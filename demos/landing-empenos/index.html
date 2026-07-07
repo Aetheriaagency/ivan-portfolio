@@ -1,0 +1,1170 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Megaempeños Lugo — Compra, Venta y Empeño</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --red: #8a0000;
+  --red2: #a50000;
+  --gold: #c9a84c;
+  --gold2: #e8c97a;
+  --dark: #080808;
+  --dark2: #0f0f0f;
+  --dark3: #181818;
+  --dark4: #222222;
+  --text: #ede8e0;
+  --text-muted: #8a8070;
+  --border: rgba(201,168,76,0.15);
+  --border-red: rgba(138,0,0,0.3);
+}
+
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  background: var(--dark);
+  color: var(--text);
+  font-family: 'Inter', sans-serif;
+  font-weight: 300;
+  overflow-x: hidden;
+}
+
+/* ── SCROLLBAR ── */
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-track { background: var(--dark); }
+::-webkit-scrollbar-thumb { background: var(--gold); }
+
+/* ── NAV ── */
+nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 1.2rem 3rem;
+  transition: all 0.4s;
+}
+nav.scrolled {
+  background: rgba(8,8,8,0.96);
+  backdrop-filter: blur(16px);
+  border-bottom: 1px solid var(--border);
+}
+.nav-logo {
+  display: flex; flex-direction: column;
+  text-decoration: none;
+}
+.nav-logo-main {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.3rem; font-weight: 700;
+  color: var(--text); letter-spacing: 3px;
+  text-transform: uppercase;
+}
+.nav-logo-main span { color: var(--gold); }
+.nav-logo-sub {
+  font-size: 0.6rem; letter-spacing: 4px; text-transform: uppercase;
+  color: var(--text-muted); margin-top: 1px;
+}
+.nav-links { display: flex; gap: 2.5rem; list-style: none; align-items: center; }
+.nav-links a {
+  color: var(--text-muted); text-decoration: none;
+  font-size: 0.75rem; font-weight: 400; letter-spacing: 2px; text-transform: uppercase;
+  transition: color 0.3s; font-family: 'Inter', sans-serif;
+}
+.nav-links a:hover { color: var(--gold); }
+.nav-phone {
+  display: flex; align-items: center; gap: 0.6rem;
+  font-size: 0.8rem; color: var(--text); text-decoration: none;
+  font-weight: 500; transition: color 0.3s;
+}
+.nav-phone:hover { color: var(--gold); }
+.nav-phone-icon { color: var(--gold); font-size: 0.9rem; }
+.hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; }
+.hamburger span { display: block; width: 22px; height: 1px; background: var(--text); }
+
+/* ── HERO ── */
+.hero {
+  position: relative; height: 100vh; min-height: 700px;
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  text-align: center; overflow: hidden;
+}
+.hero-bg {
+  position: absolute; inset: 0;
+  background: url('https://images.unsplash.com/photo-1611532736597-de2d4265fba3?w=1800&q=85') center/cover no-repeat;
+  filter: brightness(0.18) saturate(0.6);
+  transform: scale(1.04);
+}
+.hero-vignette {
+  position: absolute; inset: 0;
+  background: radial-gradient(ellipse at center, transparent 30%, rgba(8,8,8,0.8) 100%);
+}
+.hero-accent {
+  position: absolute; top: 0; left: 0; right: 0; height: 2px;
+  background: linear-gradient(to right, transparent, var(--gold), var(--red), var(--gold), transparent);
+}
+.hero-content { position: relative; z-index: 2; max-width: 900px; padding: 0 2rem; }
+.hero-badge {
+  display: inline-flex; align-items: center; gap: 0.7rem;
+  border: 1px solid var(--border); padding: 0.4rem 1.2rem;
+  margin-bottom: 2rem; font-size: 0.65rem; letter-spacing: 4px;
+  text-transform: uppercase; color: var(--gold);
+}
+.hero-badge::before, .hero-badge::after {
+  content: '◆'; font-size: 0.4rem; color: var(--red);
+}
+.hero-title {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(2.8rem, 6vw, 5.5rem);
+  font-weight: 400; line-height: 1.1;
+  margin-bottom: 0.5rem;
+}
+.hero-title strong {
+  font-weight: 700; color: var(--gold);
+  display: block;
+}
+.hero-title em {
+  font-style: italic; color: var(--text-muted);
+  font-size: 0.6em; letter-spacing: 3px; text-transform: uppercase;
+  font-family: 'Inter', sans-serif; font-weight: 300;
+  display: block; margin-bottom: 0.8rem;
+}
+.hero-line {
+  width: 80px; height: 1px;
+  background: linear-gradient(to right, transparent, var(--gold), transparent);
+  margin: 2rem auto;
+}
+.hero-sub {
+  font-size: 1rem; color: var(--text-muted); letter-spacing: 1px;
+  max-width: 520px; margin: 0 auto 3rem; line-height: 1.7;
+}
+
+/* HERO CARDS */
+.hero-cards {
+  display: flex; gap: 1px; justify-content: center;
+  margin-top: 1rem;
+}
+.hero-card {
+  background: rgba(255,255,255,0.04);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(255,255,255,0.07);
+  padding: 1.6rem 2.8rem;
+  cursor: pointer;
+  transition: all 0.3s;
+  text-align: center; text-decoration: none;
+  display: block;
+}
+.hero-card:hover {
+  background: var(--red);
+  border-color: var(--red);
+  transform: translateY(-2px);
+}
+.hero-card-icon { font-size: 1.5rem; margin-bottom: 0.6rem; display: block; }
+.hero-card-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.05rem; color: var(--text); display: block;
+}
+.hero-card-sub {
+  font-size: 0.68rem; letter-spacing: 2px; text-transform: uppercase;
+  color: var(--text-muted); display: block; margin-top: 0.2rem;
+}
+
+/* ── TICKER ── */
+.ticker {
+  background: var(--red); overflow: hidden;
+  padding: 0.75rem 0;
+  border-top: 1px solid rgba(255,255,255,0.1);
+}
+.ticker-inner {
+  display: flex; gap: 4rem;
+  animation: ticker 25s linear infinite;
+  white-space: nowrap; width: max-content;
+}
+.ticker-item {
+  display: flex; align-items: center; gap: 0.8rem;
+  font-size: 0.72rem; letter-spacing: 2.5px; text-transform: uppercase;
+  font-weight: 500; color: rgba(255,255,255,0.9);
+}
+.ticker-dot { color: rgba(255,255,255,0.5); }
+@keyframes ticker { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+
+/* ── STATS ── */
+.stats-bar {
+  background: var(--dark2);
+  border-bottom: 1px solid var(--border);
+  padding: 3.5rem 3rem;
+}
+.stats-inner {
+  max-width: 1100px; margin: 0 auto;
+  display: grid; grid-template-columns: repeat(4, 1fr);
+  gap: 1px;
+}
+.stat-block {
+  text-align: center; padding: 1rem 2rem;
+  border-right: 1px solid var(--border);
+}
+.stat-block:last-child { border-right: none; }
+.stat-num {
+  font-family: 'Playfair Display', serif;
+  font-size: 3rem; font-weight: 700;
+  color: var(--gold); display: block; line-height: 1;
+}
+.stat-num span { font-size: 1.8rem; }
+.stat-label {
+  font-size: 0.7rem; letter-spacing: 2px; text-transform: uppercase;
+  color: var(--text-muted); margin-top: 0.5rem; display: block;
+}
+.stat-desc {
+  font-size: 0.78rem; color: var(--text-muted); margin-top: 0.3rem;
+}
+
+/* ── SERVICIOS ── */
+.servicios {
+  padding: 8rem 3rem;
+  background: var(--dark);
+}
+.section-header { text-align: center; margin-bottom: 5rem; }
+.section-eyebrow {
+  font-size: 0.65rem; letter-spacing: 5px; text-transform: uppercase;
+  color: var(--red2); margin-bottom: 1rem; display: block;
+}
+.section-title {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(2rem, 3.5vw, 3rem); font-weight: 400;
+  line-height: 1.2; margin-bottom: 1rem;
+}
+.section-line {
+  width: 50px; height: 2px;
+  background: linear-gradient(to right, var(--red), var(--gold));
+  margin: 1.5rem auto 0;
+}
+.servicios-grid {
+  max-width: 1100px; margin: 0 auto;
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px;
+}
+.servicio-card {
+  background: var(--dark2);
+  border: 1px solid var(--border);
+  padding: 3.5rem 2.5rem;
+  position: relative; overflow: hidden;
+  transition: all 0.4s; cursor: default;
+}
+.servicio-card::before {
+  content: '';
+  position: absolute; inset: 0;
+  background: linear-gradient(135deg, rgba(138,0,0,0.08) 0%, transparent 60%);
+  opacity: 0; transition: opacity 0.4s;
+}
+.servicio-card::after {
+  content: '';
+  position: absolute; bottom: 0; left: 0; right: 0; height: 2px;
+  background: linear-gradient(to right, var(--red), var(--gold));
+  transform: scaleX(0); transition: transform 0.4s;
+}
+.servicio-card:hover { border-color: rgba(138,0,0,0.4); transform: translateY(-4px); }
+.servicio-card:hover::before { opacity: 1; }
+.servicio-card:hover::after { transform: scaleX(1); }
+.servicio-num {
+  font-family: 'Playfair Display', serif;
+  font-size: 4rem; font-weight: 700; font-style: italic;
+  color: rgba(201,168,76,0.08); position: absolute;
+  top: 1rem; right: 1.5rem; line-height: 1;
+  transition: color 0.4s;
+}
+.servicio-card:hover .servicio-num { color: rgba(201,168,76,0.15); }
+.servicio-icon {
+  font-size: 2rem; margin-bottom: 1.5rem; display: block;
+}
+.servicio-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.5rem; font-weight: 600; margin-bottom: 1rem;
+}
+.servicio-desc {
+  color: var(--text-muted); line-height: 1.8; font-size: 0.9rem;
+  margin-bottom: 1.5rem;
+}
+.servicio-list { list-style: none; }
+.servicio-list li {
+  font-size: 0.82rem; color: var(--text-muted);
+  padding: 0.4rem 0;
+  border-bottom: 1px solid rgba(255,255,255,0.04);
+  display: flex; align-items: center; gap: 0.6rem;
+}
+.servicio-list li::before { content: '—'; color: var(--gold); font-size: 0.7rem; }
+.servicio-cta {
+  margin-top: 2rem; display: inline-flex; align-items: center; gap: 0.5rem;
+  color: var(--gold); font-size: 0.75rem; letter-spacing: 2px;
+  text-transform: uppercase; text-decoration: none;
+  transition: gap 0.3s;
+}
+.servicio-cta:hover { gap: 1rem; }
+
+/* ── TASACIÓN STRIP ── */
+.tasacion-strip {
+  background: var(--red);
+  padding: 5rem 3rem;
+  position: relative; overflow: hidden;
+}
+.tasacion-strip::before {
+  content: '';
+  position: absolute; inset: 0;
+  background: url('https://images.unsplash.com/photo-1614177595248-9c0d37258765?w=1400&q=70') center/cover no-repeat;
+  opacity: 0.08;
+}
+.tasacion-inner {
+  max-width: 900px; margin: 0 auto;
+  position: relative; z-index: 2;
+  display: flex; align-items: center; justify-content: space-between; gap: 3rem;
+}
+.tasacion-text .section-eyebrow { color: rgba(255,255,255,0.6); }
+.tasacion-title {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(1.8rem, 3vw, 2.5rem); font-weight: 600;
+  line-height: 1.2; margin-bottom: 0.8rem;
+}
+.tasacion-sub { font-size: 0.9rem; opacity: 0.8; line-height: 1.6; }
+.tasacion-btn {
+  background: white; color: var(--red);
+  padding: 1.1rem 2.8rem; text-decoration: none;
+  font-family: 'Playfair Display', serif; font-style: italic;
+  font-size: 1.1rem; white-space: nowrap;
+  transition: all 0.3s; display: inline-block; flex-shrink: 0;
+}
+.tasacion-btn:hover { background: var(--gold); color: white; }
+
+/* ── CATEGORÍAS ── */
+.categorias {
+  padding: 8rem 3rem;
+  background: var(--dark3);
+}
+.categorias-grid {
+  max-width: 1200px; margin: 4rem auto 0;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  grid-template-rows: 200px 200px;
+  gap: 6px;
+}
+.cat-item {
+  position: relative; overflow: hidden; cursor: pointer;
+  background: var(--dark4);
+}
+.cat-item:first-child { grid-row: span 2; }
+.cat-item img {
+  width: 100%; height: 100%;
+  object-fit: cover;
+  filter: brightness(0.45) saturate(0.7);
+  transition: all 0.6s;
+}
+.cat-item:hover img { filter: brightness(0.3) saturate(0.5); transform: scale(1.06); }
+.cat-overlay {
+  position: absolute; inset: 0;
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  text-align: center; padding: 2rem;
+}
+.cat-overlay::before {
+  content: '';
+  position: absolute; inset: 0;
+  background: linear-gradient(to top, rgba(138,0,0,0.4) 0%, transparent 60%);
+  transition: opacity 0.4s;
+}
+.cat-item:hover .cat-overlay::before { opacity: 0; }
+.cat-icon { font-size: 2.2rem; margin-bottom: 0.8rem; position: relative; z-index: 1; }
+.cat-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.2rem; font-weight: 600;
+  position: relative; z-index: 1;
+  transition: color 0.3s;
+}
+.cat-item:first-child .cat-title { font-size: 1.6rem; }
+.cat-sub {
+  font-size: 0.68rem; letter-spacing: 2px; text-transform: uppercase;
+  color: rgba(255,255,255,0.5); margin-top: 0.3rem;
+  position: relative; z-index: 1;
+}
+.cat-cta {
+  position: absolute; bottom: 1.5rem; left: 50%; transform: translateX(-50%) translateY(20px);
+  background: var(--gold); color: var(--dark);
+  padding: 0.5rem 1.5rem; font-size: 0.72rem; letter-spacing: 2px;
+  text-transform: uppercase; font-weight: 500; white-space: nowrap;
+  opacity: 0; transition: all 0.4s; z-index: 2;
+}
+.cat-item:hover .cat-cta { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+/* ── PROCESO ── */
+.proceso {
+  padding: 8rem 3rem;
+  background: var(--dark2);
+}
+.proceso-steps {
+  max-width: 1000px; margin: 4rem auto 0;
+  display: grid; grid-template-columns: repeat(3, 1fr);
+  gap: 0; position: relative;
+}
+.proceso-steps::before {
+  content: '';
+  position: absolute; top: 2.5rem; left: 16.67%; right: 16.67%;
+  height: 1px; background: linear-gradient(to right, var(--red), var(--gold), var(--red));
+}
+.step {
+  text-align: center; padding: 0 2rem;
+  position: relative;
+}
+.step-num {
+  width: 5rem; height: 5rem; border-radius: 50%;
+  background: var(--dark3); border: 1px solid var(--border);
+  display: flex; align-items: center; justify-content: center;
+  margin: 0 auto 2rem;
+  font-family: 'Playfair Display', serif;
+  font-size: 1.5rem; color: var(--gold);
+  position: relative; z-index: 2;
+  transition: all 0.3s;
+}
+.step:hover .step-num {
+  background: var(--red); border-color: var(--red);
+  color: white; transform: scale(1.1);
+}
+.step-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.3rem; margin-bottom: 0.8rem;
+}
+.step-desc { font-size: 0.88rem; color: var(--text-muted); line-height: 1.7; }
+
+/* ── CONFIANZA ── */
+.confianza {
+  padding: 8rem 3rem;
+  background: var(--dark);
+}
+.confianza-inner {
+  max-width: 1100px; margin: 0 auto;
+  display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: center;
+}
+.confianza-img-wrap { position: relative; }
+.confianza-img {
+  width: 100%; aspect-ratio: 4/5; object-fit: cover; display: block;
+  filter: saturate(0.7);
+}
+.confianza-badge {
+  position: absolute; bottom: -1.5rem; right: -1.5rem;
+  background: var(--red);
+  padding: 1.5rem 2rem; text-align: center;
+  border: 3px solid var(--dark);
+}
+.confianza-badge-num {
+  font-family: 'Playfair Display', serif;
+  font-size: 2.5rem; font-weight: 700; display: block; line-height: 1;
+}
+.confianza-badge-text {
+  font-size: 0.65rem; letter-spacing: 2px; text-transform: uppercase;
+  opacity: 0.8; margin-top: 0.3rem; display: block;
+}
+.confianza-img-border {
+  position: absolute; top: -12px; left: -12px; right: 12px; bottom: 12px;
+  border: 1px solid var(--border); z-index: -1;
+}
+.confianza-text p {
+  font-size: 0.92rem; color: var(--text-muted); line-height: 1.85;
+  margin-bottom: 1.2rem;
+}
+.trust-items { margin: 2.5rem 0; display: flex; flex-direction: column; gap: 1rem; }
+.trust-item {
+  display: flex; align-items: flex-start; gap: 1.2rem;
+  padding: 1.2rem; border: 1px solid var(--border);
+  background: var(--dark2);
+  transition: border-color 0.3s;
+}
+.trust-item:hover { border-color: rgba(138,0,0,0.4); }
+.trust-icon {
+  font-size: 1.2rem; flex-shrink: 0; margin-top: 2px;
+}
+.trust-title { font-size: 0.9rem; font-weight: 500; margin-bottom: 0.2rem; }
+.trust-desc { font-size: 0.8rem; color: var(--text-muted); line-height: 1.5; }
+
+/* ── CONTACTO ── */
+.contacto {
+  padding: 8rem 3rem;
+  background: var(--dark3);
+  position: relative;
+}
+.contacto::before {
+  content: '';
+  position: absolute; top: 0; left: 0; right: 0; height: 1px;
+  background: linear-gradient(to right, transparent, var(--gold), transparent);
+}
+.contacto-inner {
+  max-width: 1000px; margin: 0 auto;
+  display: grid; grid-template-columns: 1fr 1.3fr; gap: 6rem; align-items: start;
+}
+.contacto-info p {
+  font-size: 0.9rem; color: var(--text-muted); line-height: 1.8; margin-bottom: 2rem;
+}
+.info-item {
+  display: flex; gap: 1rem; align-items: flex-start; margin-bottom: 1.5rem;
+}
+.info-icon { color: var(--gold); font-size: 1rem; margin-top: 3px; flex-shrink: 0; min-width: 20px; }
+.info-text strong { display: block; font-size: 0.7rem; letter-spacing: 2px; text-transform: uppercase; color: var(--text-muted); margin-bottom: 0.3rem; font-weight: 400; }
+.info-text span { font-size: 0.92rem; line-height: 1.5; }
+.whatsapp-cta {
+  display: flex; align-items: center; gap: 0.8rem;
+  background: #1a9e52; color: white;
+  padding: 1rem 1.8rem; text-decoration: none;
+  font-family: 'Playfair Display', serif; font-style: italic; font-size: 1rem;
+  margin-top: 1.5rem; transition: all 0.3s; width: fit-content;
+}
+.whatsapp-cta:hover { background: #148040; transform: translateY(-2px); }
+
+/* FORM */
+.form-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.5rem; margin-bottom: 0.5rem;
+}
+.form-sub { font-size: 0.82rem; color: var(--text-muted); margin-bottom: 2rem; line-height: 1.6; }
+.form-group { margin-bottom: 1.1rem; }
+.form-group label {
+  display: block; font-size: 0.65rem; letter-spacing: 2.5px;
+  text-transform: uppercase; color: var(--text-muted); margin-bottom: 0.5rem;
+}
+.form-group input,
+.form-group select,
+.form-group textarea {
+  width: 100%; background: var(--dark);
+  border: 1px solid rgba(255,255,255,0.07); color: var(--text);
+  padding: 0.9rem 1rem; font-family: 'Inter', sans-serif;
+  font-size: 0.9rem; font-weight: 300;
+  outline: none; transition: border-color 0.3s;
+}
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus { border-color: var(--red); }
+.form-group select option { background: var(--dark); }
+.form-group textarea { resize: none; height: 100px; }
+.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 0.8rem; }
+.btn-enviar {
+  width: 100%; background: var(--red); color: white;
+  border: none; padding: 1.1rem;
+  font-family: 'Playfair Display', serif; font-style: italic; font-size: 1.1rem;
+  cursor: pointer; transition: background 0.3s; letter-spacing: 0.5px;
+}
+.btn-enviar:hover { background: var(--red2); }
+.form-disclaimer { font-size: 0.68rem; color: var(--text-muted); margin-top: 0.8rem; text-align: center; }
+
+/* ── MARCAS ── */
+.marcas {
+  padding: 4rem 3rem;
+  background: var(--dark);
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+}
+.marcas-label {
+  text-align: center; font-size: 0.65rem; letter-spacing: 4px;
+  text-transform: uppercase; color: var(--text-muted); margin-bottom: 2.5rem;
+}
+.marcas-list {
+  display: flex; justify-content: center; align-items: center;
+  gap: 3.5rem; flex-wrap: wrap;
+}
+.marca {
+  font-family: 'Playfair Display', serif;
+  font-size: 1rem; letter-spacing: 3px; text-transform: uppercase;
+  color: rgba(255,255,255,0.2);
+  transition: color 0.3s; cursor: default;
+}
+.marca:hover { color: var(--gold); }
+
+/* ── FOOTER ── */
+footer {
+  background: #030303;
+  padding: 4rem 3rem 2rem;
+  border-top: 1px solid var(--border);
+}
+.footer-main {
+  max-width: 1100px; margin: 0 auto;
+  display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 4rem;
+  padding-bottom: 3rem; border-bottom: 1px solid var(--border);
+  margin-bottom: 2rem;
+}
+.footer-brand-name {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.4rem; font-weight: 700;
+  color: var(--text); letter-spacing: 3px; text-transform: uppercase;
+  margin-bottom: 0.3rem;
+}
+.footer-brand-name span { color: var(--gold); }
+.footer-brand-sub {
+  font-size: 0.62rem; letter-spacing: 4px; text-transform: uppercase;
+  color: var(--text-muted); margin-bottom: 1.2rem;
+}
+.footer-brand-desc { font-size: 0.82rem; color: var(--text-muted); line-height: 1.7; }
+.footer-col h4 {
+  font-size: 0.65rem; letter-spacing: 3px; text-transform: uppercase;
+  color: var(--gold); margin-bottom: 1.2rem; font-weight: 500;
+}
+.footer-col ul { list-style: none; }
+.footer-col ul li { margin-bottom: 0.6rem; }
+.footer-col ul li a {
+  font-size: 0.82rem; color: var(--text-muted); text-decoration: none;
+  transition: color 0.3s;
+}
+.footer-col ul li a:hover { color: var(--text); }
+.footer-bottom {
+  max-width: 1100px; margin: 0 auto;
+  display: flex; justify-content: space-between; align-items: center;
+  flex-wrap: wrap; gap: 1rem;
+}
+.footer-copy { font-size: 0.72rem; color: #3a3a3a; }
+.footer-legal { display: flex; gap: 1.5rem; }
+.footer-legal a { font-size: 0.72rem; color: #3a3a3a; text-decoration: none; transition: color 0.3s; }
+.footer-legal a:hover { color: var(--text-muted); }
+
+/* ── REVEAL ── */
+.reveal { opacity: 0; transform: translateY(25px); transition: opacity 0.7s ease, transform 0.7s ease; }
+.reveal.visible { opacity: 1; transform: translateY(0); }
+.reveal-left { opacity: 0; transform: translateX(-30px); transition: opacity 0.7s ease, transform 0.7s ease; }
+.reveal-left.visible { opacity: 1; transform: translateX(0); }
+.reveal-right { opacity: 0; transform: translateX(30px); transition: opacity 0.7s ease, transform 0.7s ease; }
+.reveal-right.visible { opacity: 1; transform: translateX(0); }
+
+/* ── RESPONSIVE ── */
+@media (max-width: 1024px) {
+  .stats-inner { grid-template-columns: repeat(2, 1fr); }
+  .stat-block:nth-child(2) { border-right: none; }
+  .confianza-inner { grid-template-columns: 1fr; gap: 3rem; }
+  .confianza-img { aspect-ratio: 16/9; }
+  .confianza-badge { bottom: -1rem; right: 1rem; }
+  .footer-main { grid-template-columns: 1fr 1fr; gap: 2.5rem; }
+}
+@media (max-width: 768px) {
+  nav { padding: 1rem 1.5rem; }
+  .nav-links, .nav-phone { display: none; }
+  .hamburger { display: flex; }
+  section, .servicios, .categorias, .proceso, .confianza, .contacto, .marcas { padding: 5rem 1.5rem; }
+  .servicios-grid { grid-template-columns: 1fr; }
+  .categorias-grid { grid-template-columns: 1fr 1fr; grid-template-rows: auto; }
+  .cat-item:first-child { grid-row: auto; }
+  .proceso-steps { grid-template-columns: 1fr; }
+  .proceso-steps::before { display: none; }
+  .tasacion-inner { flex-direction: column; text-align: center; }
+  .contacto-inner { grid-template-columns: 1fr; gap: 3rem; }
+  .hero-cards { flex-direction: column; align-items: center; }
+  .hero-card { width: 100%; max-width: 300px; }
+  .footer-main { grid-template-columns: 1fr; gap: 2rem; }
+  .footer-bottom { flex-direction: column; align-items: flex-start; }
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="nav">
+  <a href="#inicio" class="nav-logo">
+    <span class="nav-logo-main">Mega<span>empeños</span></span>
+    <span class="nav-logo-sub">Lugo · Rúa Mallorca 15-17</span>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#servicios">Servicios</a></li>
+    <li><a href="#categorias">Qué compramos</a></li>
+    <li><a href="#proceso">Cómo funciona</a></li>
+    <li><a href="#contacto">Tasación</a></li>
+  </ul>
+  <a href="tel:+34982808882" class="nav-phone">
+    <span class="nav-phone-icon">📞</span>
+    <span>982 80 88 82</span>
+  </a>
+  <div class="hamburger" onclick="this.classList.toggle('open')">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="inicio">
+  <div class="hero-bg"></div>
+  <div class="hero-vignette"></div>
+  <div class="hero-accent"></div>
+  <div class="hero-content">
+    <div class="hero-badge">Tasación gratuita y sin compromiso</div>
+    <h1 class="hero-title">
+      <em>Lugo · Rúa Mallorca 15-17</em>
+      <strong>Compra, Venta</strong>
+      y Empeño
+    </h1>
+    <div class="hero-line"></div>
+    <p class="hero-sub">Relojes suizos, joyería de firma, diamantes y metales preciosos. Discreción total. Pago inmediato.</p>
+    <div class="hero-cards">
+      <a href="#contacto" class="hero-card">
+        <span class="hero-card-icon">💎</span>
+        <span class="hero-card-title">Empeñar</span>
+        <span class="hero-card-sub">Dinero en 24h</span>
+      </a>
+      <a href="#categorias" class="hero-card">
+        <span class="hero-card-icon">🛒</span>
+        <span class="hero-card-title">Comprar</span>
+        <span class="hero-card-sub">Stock premium</span>
+      </a>
+      <a href="#contacto" class="hero-card">
+        <span class="hero-card-icon">🏷️</span>
+        <span class="hero-card-title">Vender</span>
+        <span class="hero-card-sub">Mejor precio</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- TICKER -->
+<div class="ticker">
+  <div class="ticker-inner" id="ticker">
+    <span class="ticker-item">Rolex <span class="ticker-dot">◆</span></span>
+    <span class="ticker-item">Patek Philippe <span class="ticker-dot">◆</span></span>
+    <span class="ticker-item">Cartier <span class="ticker-dot">◆</span></span>
+    <span class="ticker-item">Bulgari <span class="ticker-dot">◆</span></span>
+    <span class="ticker-item">Diamantes GIA <span class="ticker-dot">◆</span></span>
+    <span class="ticker-item">Oro 18k · 24k <span class="ticker-dot">◆</span></span>
+    <span class="ticker-item">Omega <span class="ticker-dot">◆</span></span>
+    <span class="ticker-item">Tiffany & Co. <span class="ticker-dot">◆</span></span>
+    <span class="ticker-item">Richard Mille <span class="ticker-dot">◆</span></span>
+    <span class="ticker-item">Breitling <span class="ticker-dot">◆</span></span>
+    <span class="ticker-item">Pago inmediato <span class="ticker-dot">◆</span></span>
+    <span class="ticker-item">Máxima discreción <span class="ticker-dot">◆</span></span>
+    <!-- duplicado para loop -->
+    <span class="ticker-item">Rolex <span class="ticker-dot">◆</span></span>
+    <span class="ticker-item">Patek Philippe <span class="ticker-dot">◆</span></span>
+    <span class="ticker-item">Cartier <span class="ticker-dot">◆</span></span>
+    <span class="ticker-item">Bulgari <span class="ticker-dot">◆</span></span>
+    <span class="ticker-item">Diamantes GIA <span class="ticker-dot">◆</span></span>
+    <span class="ticker-item">Oro 18k · 24k <span class="ticker-dot">◆</span></span>
+    <span class="ticker-item">Omega <span class="ticker-dot">◆</span></span>
+    <span class="ticker-item">Tiffany & Co. <span class="ticker-dot">◆</span></span>
+    <span class="ticker-item">Richard Mille <span class="ticker-dot">◆</span></span>
+    <span class="ticker-item">Breitling <span class="ticker-dot">◆</span></span>
+    <span class="ticker-item">Pago inmediato <span class="ticker-dot">◆</span></span>
+    <span class="ticker-item">Máxima discreción <span class="ticker-dot">◆</span></span>
+  </div>
+</div>
+
+<!-- STATS -->
+<div class="stats-bar">
+  <div class="stats-inner">
+    <div class="stat-block reveal">
+      <span class="stat-num"><span id="c1">0</span>+</span>
+      <span class="stat-label">Años de experiencia</span>
+    </div>
+    <div class="stat-block reveal">
+      <span class="stat-num"><span id="c2">0</span>k+</span>
+      <span class="stat-label">Clientes atendidos</span>
+    </div>
+    <div class="stat-block reveal">
+      <span class="stat-num"><span id="c3">0</span>%</span>
+      <span class="stat-label">Clientes satisfechos</span>
+    </div>
+    <div class="stat-block reveal">
+      <span class="stat-num"><span id="c4">0</span>h</span>
+      <span class="stat-label">Pago garantizado</span>
+    </div>
+  </div>
+</div>
+
+<!-- SERVICIOS -->
+<section class="servicios" id="servicios">
+  <div class="section-header reveal">
+    <span class="section-eyebrow">Lo que hacemos</span>
+    <h2 class="section-title">Servicios a tu medida</h2>
+    <div class="section-line"></div>
+  </div>
+  <div class="servicios-grid">
+    <div class="servicio-card reveal">
+      <span class="servicio-num">01</span>
+      <span class="servicio-icon">🔒</span>
+      <h3 class="servicio-title">Empeñar</h3>
+      <p class="servicio-desc">Obtén liquidez inmediata dejando tu pieza en custodia. Cuando puedas, la recuperas abonando el capital más los intereses pactados.</p>
+      <ul class="servicio-list">
+        <li>Tasación gratuita en el acto</li>
+        <li>Dinero en efectivo ese mismo día</li>
+        <li>Custodia segura y asegurada</li>
+        <li>Intereses competitivos del sector</li>
+        <li>Absoluta confidencialidad</li>
+      </ul>
+      <a href="#contacto" class="servicio-cta">Solicitar tasación →</a>
+    </div>
+    <div class="servicio-card reveal">
+      <span class="servicio-num">02</span>
+      <span class="servicio-icon">💰</span>
+      <h3 class="servicio-title">Vender</h3>
+      <p class="servicio-desc">¿Tienes joyas, relojes o artículos de valor que ya no usas? Te ofrecemos el mejor precio del mercado con pago inmediato.</p>
+      <ul class="servicio-list">
+        <li>Valoración justa y transparente</li>
+        <li>Pago en efectivo o transferencia</li>
+        <li>Sin intermediarios ni comisiones</li>
+        <li>Proceso rápido: 30 minutos</li>
+        <li>Compra de colecciones completas</li>
+      </ul>
+      <a href="#contacto" class="servicio-cta">¿Cuánto vale? →</a>
+    </div>
+    <div class="servicio-card reveal">
+      <span class="servicio-num">03</span>
+      <span class="servicio-icon">🏆</span>
+      <h3 class="servicio-title">Comprar</h3>
+      <p class="servicio-desc">Accede a piezas únicas de lujo con autenticidad garantizada, a precios muy por debajo de joyerías y tiendas oficiales.</p>
+      <ul class="servicio-list">
+        <li>Relojes suizos certificados</li>
+        <li>Joyería de firma con documentación</li>
+        <li>Diamantes con certificado GIA / IGI</li>
+        <li>Stock actualizado semanalmente</li>
+        <li>Garantía post-venta incluida</li>
+      </ul>
+      <a href="#categorias" class="servicio-cta">Ver stock →</a>
+    </div>
+  </div>
+</section>
+
+<!-- TASACIÓN STRIP -->
+<div class="tasacion-strip">
+  <div class="tasacion-inner">
+    <div class="tasacion-text">
+      <span class="section-eyebrow">Tasación express</span>
+      <h2 class="tasacion-title">¿Cuánto vale<br>tu pieza?</h2>
+      <p class="tasacion-sub">Envíanos una foto por WhatsApp y te damos una valoración orientativa en menos de 2 horas. Sin compromiso. Sin desplazamiento.</p>
+    </div>
+    <a href="#contacto" class="tasacion-btn">Solicitar tasación gratis</a>
+  </div>
+</div>
+
+<!-- CATEGORÍAS -->
+<section class="categorias" id="categorias">
+  <div class="section-header reveal">
+    <span class="section-eyebrow">Qué compramos y empeñamos</span>
+    <h2 class="section-title">Especialistas en lujo</h2>
+    <div class="section-line"></div>
+  </div>
+  <div class="categorias-grid reveal">
+    <div class="cat-item">
+      <img src="https://images.unsplash.com/photo-1523170335258-f5ed11844a49?w=700&q=80" alt="Relojes de lujo" loading="lazy">
+      <div class="cat-overlay">
+        <span class="cat-icon">⌚</span>
+        <span class="cat-title">Relojes Suizos</span>
+        <span class="cat-sub">Rolex · Patek · Omega · IWC</span>
+        <span class="cat-cta">Ver más</span>
+      </div>
+    </div>
+    <div class="cat-item">
+      <img src="https://images.unsplash.com/photo-1611591437281-460bfbe1220a?w=600&q=80" alt="Joyas y joyería" loading="lazy">
+      <div class="cat-overlay">
+        <span class="cat-icon">💍</span>
+        <span class="cat-title">Joyería de Firma</span>
+        <span class="cat-sub">Cartier · Bulgari · Tiffany</span>
+        <span class="cat-cta">Ver más</span>
+      </div>
+    </div>
+    <div class="cat-item">
+      <img src="https://images.unsplash.com/photo-1515562141207-7a88fb7ce338?w=600&q=80" alt="Diamantes" loading="lazy">
+      <div class="cat-overlay">
+        <span class="cat-icon">💎</span>
+        <span class="cat-title">Diamantes</span>
+        <span class="cat-sub">Certificados GIA · IGI · HRD</span>
+        <span class="cat-cta">Ver más</span>
+      </div>
+    </div>
+    <div class="cat-item">
+      <img src="https://images.unsplash.com/photo-1610464042455-f14d5282827a?w=600&q=80" alt="Oro y metales" loading="lazy">
+      <div class="cat-overlay">
+        <span class="cat-icon">🥇</span>
+        <span class="cat-title">Oro & Metales</span>
+        <span class="cat-sub">14k · 18k · 24k · Platino</span>
+        <span class="cat-cta">Ver más</span>
+      </div>
+    </div>
+    <div class="cat-item">
+      <img src="https://images.unsplash.com/photo-1584917865442-de89df76afd3?w=600&q=80" alt="Bolsos de lujo" loading="lazy">
+      <div class="cat-overlay">
+        <span class="cat-icon">👜</span>
+        <span class="cat-title">Bolsos Premium</span>
+        <span class="cat-sub">Hermès · Chanel · Louis Vuitton</span>
+        <span class="cat-cta">Ver más</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESO -->
+<section class="proceso" id="como-funciona">
+  <div class="section-header reveal">
+    <span class="section-eyebrow">Simple y rápido</span>
+    <h2 class="section-title">Cómo funciona</h2>
+    <div class="section-line"></div>
+  </div>
+  <div class="proceso-steps">
+    <div class="step reveal">
+      <div class="step-num">01</div>
+      <h3 class="step-title">Trae tu pieza</h3>
+      <p class="step-desc">Ven a nuestra tienda o envíanos fotos por WhatsApp. No necesitas cita previa. Atendemos de lunes a sábado.</p>
+    </div>
+    <div class="step reveal">
+      <div class="step-num">02</div>
+      <h3 class="step-title">Tasación gratuita</h3>
+      <p class="step-desc">Nuestros expertos valoran tu pieza en minutos. Te explicamos el proceso con total transparencia y sin compromisos.</p>
+    </div>
+    <div class="step reveal">
+      <div class="step-num">03</div>
+      <h3 class="step-title">Dinero en mano</h3>
+      <p class="step-desc">Si aceptas la oferta, recibes el pago en efectivo o transferencia inmediata. Sin esperas. Sin papeleos innecesarios.</p>
+    </div>
+  </div>
+</section>
+
+<!-- CONFIANZA -->
+<section class="confianza">
+  <div class="confianza-inner">
+    <div class="confianza-img-wrap reveal-left">
+      <div class="confianza-img-border"></div>
+      <img class="confianza-img"
+        src="https://images.unsplash.com/photo-1507679799987-c73779587ccf?w=800&q=80"
+        alt="Profesional experto en tasación" loading="lazy">
+      <div class="confianza-badge">
+        <span class="confianza-badge-num">+45</span>
+        <span class="confianza-badge-text">Años de experiencia</span>
+      </div>
+    </div>
+    <div class="reveal-right">
+      <span class="section-eyebrow">Por qué elegirnos</span>
+      <h2 class="section-title">Discreción,<br>rapidez y el<br>mejor precio</h2>
+      <div class="section-line" style="margin: 1.5rem 0;"></div>
+      <p style="font-size:0.9rem;color:var(--text-muted);line-height:1.8;margin-bottom:1.5rem">
+        Llevamos más de cuatro décadas siendo la referencia en Lugo para la compra, venta y empeño de artículos de valor. Somos personas de confianza, no una cadena anónima.
+      </p>
+      <div class="trust-items">
+        <div class="trust-item">
+          <span class="trust-icon">🔐</span>
+          <div>
+            <div class="trust-title">Máxima discreción garantizada</div>
+            <div class="trust-desc">Tus datos y tus transacciones son confidenciales. Nadie sabrá que has venido.</div>
+          </div>
+        </div>
+        <div class="trust-item">
+          <span class="trust-icon">⚡</span>
+          <div>
+            <div class="trust-title">Pago en el acto</div>
+            <div class="trust-desc">Efectivo o transferencia inmediata. Sin esperas de 24-48h. Aquí, ahora mismo.</div>
+          </div>
+        </div>
+        <div class="trust-item">
+          <span class="trust-icon">🎯</span>
+          <div>
+            <div class="trust-title">Mejor precio del mercado</div>
+            <div class="trust-desc">Comparamos antes de hacer oferta. Siempre por encima de la competencia.</div>
+          </div>
+        </div>
+        <div class="trust-item">
+          <span class="trust-icon">🏅</span>
+          <div>
+            <div class="trust-title">Expertos certificados</div>
+            <div class="trust-desc">Gemólogos y relojeros profesionales. Tasación precisa y documentada.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MARCAS -->
+<div class="marcas">
+  <p class="marcas-label">Marcas con las que trabajamos</p>
+  <div class="marcas-list">
+    <span class="marca">Rolex</span>
+    <span class="marca">Cartier</span>
+    <span class="marca">Patek Philippe</span>
+    <span class="marca">Omega</span>
+    <span class="marca">Bulgari</span>
+    <span class="marca">Tiffany & Co.</span>
+    <span class="marca">Breitling</span>
+    <span class="marca">IWC</span>
+    <span class="marca">Chanel</span>
+    <span class="marca">Hermès</span>
+  </div>
+</div>
+
+<!-- CONTACTO -->
+<section class="contacto" id="contacto">
+  <div class="contacto-inner">
+    <div class="reveal-left">
+      <span class="section-eyebrow">Contacto</span>
+      <h2 class="section-title">Solicita tu<br>tasación</h2>
+      <div class="section-line" style="margin: 1.5rem 0;"></div>
+      <p>Ven a visitarnos o envíanos un mensaje. Respondemos en menos de 2 horas en horario de tienda.</p>
+      <div class="info-item">
+        <span class="info-icon">📍</span>
+        <div class="info-text">
+          <strong>Dirección</strong>
+          <span>Rúa Mallorca, 15 y 17 Bajo · 27003 Lugo</span>
+        </div>
+      </div>
+      <div class="info-item">
+        <span class="info-icon">📞</span>
+        <div class="info-text">
+          <strong>Teléfono</strong>
+          <span><a href="tel:+34982808882" style="color:inherit;text-decoration:none">982 80 88 82</a></span>
+        </div>
+      </div>
+      <div class="info-item">
+        <span class="info-icon">🕐</span>
+        <div class="info-text">
+          <strong>Horario</strong>
+          <span>Lun–Sáb: 10:00–14:00 · 17:00–20:00</span>
+        </div>
+      </div>
+      <div class="info-item">
+        <span class="info-icon">⭐</span>
+        <div class="info-text">
+          <strong>Google Reviews</strong>
+          <span style="display:flex;align-items:center;gap:0.4rem">
+            <span style="color:#fbbc04">★★★★</span>
+            <span style="color:var(--text-muted)">3.6 · 321 reseñas</span>
+          </span>
+        </div>
+      </div>
+      <a href="https://wa.me/34982808882?text=Hola%2C%20quisiera%20una%20tasaci%C3%B3n%20gratuita" class="whatsapp-cta" target="_blank">
+        💬 Tasación por WhatsApp
+      </a>
+    </div>
+    <div class="reveal-right">
+      <h3 class="form-title">¿Qué quieres tasar?</h3>
+      <p class="form-sub">Cuéntanos qué tienes y te contactamos con una valoración orientativa sin compromiso.</p>
+      <form onsubmit="handleForm(event)">
+        <div class="form-row">
+          <div class="form-group">
+            <label>Nombre</label>
+            <input type="text" placeholder="Tu nombre" required>
+          </div>
+          <div class="form-group">
+            <label>Teléfono</label>
+            <input type="tel" placeholder="+34 600 000 000" required>
+          </div>
+        </div>
+        <div class="form-group">
+          <label>¿Qué tienes?</label>
+          <select required>
+            <option value="">Selecciona el tipo de artículo</option>
+            <option>Reloj de lujo (Rolex, Omega, Patek…)</option>
+            <option>Joyería de firma (Cartier, Bulgari…)</option>
+            <option>Diamante / piedra preciosa</option>
+            <option>Oro / plata / platino</option>
+            <option>Bolso de lujo (Hermès, Chanel…)</option>
+            <option>Otro artículo de valor</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Servicio que buscas</label>
+          <select required>
+            <option value="">Empeñar / Vender / Comprar</option>
+            <option>Quiero empeñarlo (recuperarlo después)</option>
+            <option>Quiero venderlo definitivamente</option>
+            <option>Quiero comprar / busco una pieza</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Descripción (opcional)</label>
+          <textarea placeholder="Marca, modelo, referencia, estado… cuanta más info mejor."></textarea>
+        </div>
+        <button type="submit" class="btn-enviar">Solicitar valoración gratuita</button>
+        <p class="form-disclaimer">Respuesta en menos de 2 horas · Sin compromiso · Datos protegidos</p>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-main">
+    <div>
+      <div class="footer-brand-name">Mega<span>empeños</span></div>
+      <div class="footer-brand-sub">Lugo · Rúa Mallorca 15-17</div>
+      <p class="footer-brand-desc">La referencia en Lugo para la compra, venta y empeño de artículos de valor. Discreción total, pago inmediato y los mejores precios de la ciudad.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Servicios</h4>
+      <ul>
+        <li><a href="#servicios">Empeñar</a></li>
+        <li><a href="#servicios">Vender</a></li>
+        <li><a href="#servicios">Comprar</a></li>
+        <li><a href="#contacto">Tasación gratis</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Especialidades</h4>
+      <ul>
+        <li><a href="#">Relojes suizos</a></li>
+        <li><a href="#">Joyería de firma</a></li>
+        <li><a href="#">Diamantes</a></li>
+        <li><a href="#">Oro y metales</a></li>
+        <li><a href="#">Bolsos de lujo</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Contacto</h4>
+      <ul>
+        <li><a href="#">Rúa San Pedro, 14</a></li>
+        <li><a href="tel:+34982000000">982 000 000</a></li>
+        <li><a href="#">Lun–Sáb: 10–14h</a></li>
+        <li><a href="#">Tarde: 16:30–20h</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p class="footer-copy">© 2026 Megaempeños · Rúa Mallorca 15-17, Lugo · 982 80 88 82</p>
+    <div class="footer-legal">
+      <a href="#">Aviso legal</a>
+      <a href="#">Privacidad</a>
+      <a href="#">Cookies</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+// NAV
+const nav = document.getElementById('nav');
+window.addEventListener('scroll', () => nav.classList.toggle('scrolled', scrollY > 60));
+
+// REVEAL
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+}, { threshold: 0.1 });
+document.querySelectorAll('.reveal, .reveal-left, .reveal-right').forEach(el => observer.observe(el));
+
+// COUNTERS
+function animateCounter(id, target, suffix, duration) {
+  const el = document.getElementById(id);
+  if (!el) return;
+  let start = 0;
+  const step = target / (duration / 16);
+  const timer = setInterval(() => {
+    start += step;
+    if (start >= target) { start = target; clearInterval(timer); }
+    el.textContent = Math.floor(start);
+  }, 16);
+}
+
+const statsObs = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      animateCounter('c1', 45, '+', 1500);
+      animateCounter('c2', 12, 'k+', 1500);
+      animateCounter('c3', 98, '%', 1500);
+      animateCounter('c4', 24, 'h', 1000);
+      statsObs.disconnect();
+    }
+  });
+}, { threshold: 0.3 });
+const statsBar = document.querySelector('.stats-bar');
+if (statsBar) statsObs.observe(statsBar);
+
+// FORM
+function handleForm(e) {
+  e.preventDefault();
+  const btn = e.target.querySelector('.btn-enviar');
+  btn.textContent = '✓ Solicitud enviada — te llamamos pronto';
+  btn.style.background = '#0a6e3a';
+  setTimeout(() => {
+    btn.textContent = 'Solicitar valoración gratuita';
+    btn.style.background = '';
+    e.target.reset();
+  }, 4000);
+}
+</script>
+</body>
+</html>

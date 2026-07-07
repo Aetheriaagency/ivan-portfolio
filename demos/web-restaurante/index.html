@@ -1,0 +1,979 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A Lareira — Cocina Gallega de Siempre</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --gold: #c9a84c;
+    --gold-light: #e8c97a;
+    --dark: #0d0d0d;
+    --dark2: #141414;
+    --dark3: #1e1e1e;
+    --text: #e8e0d0;
+    --text-muted: #9a9080;
+    --border: rgba(201,168,76,0.2);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--dark);
+    color: var(--text);
+    font-family: 'Inter', sans-serif;
+    font-weight: 300;
+    overflow-x: hidden;
+  }
+
+  /* ── NAV ── */
+  nav#navbar {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 1.2rem 3rem;
+    transition: background 0.4s, backdrop-filter 0.4s;
+  }
+  nav#navbar.scrolled {
+    background: rgba(13,13,13,0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+  }
+  .nav-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.5rem;
+    color: var(--gold);
+    letter-spacing: 2px;
+    text-decoration: none;
+  }
+  .nav-links { display: flex; gap: 2rem; list-style: none; }
+  .nav-links a {
+    color: var(--text); text-decoration: none;
+    font-family: 'Inter', sans-serif;
+    font-size: 0.78rem; font-weight: 400; letter-spacing: 2.5px; text-transform: uppercase;
+    transition: color 0.3s;
+  }
+  .nav-links a:hover { color: var(--gold); }
+  .nav-cta {
+    background: transparent; border: 1px solid var(--gold);
+    color: var(--gold); padding: 0.6rem 1.6rem;
+    font-family: 'Playfair Display', serif; font-style: italic; font-size: 0.95rem;
+    letter-spacing: 1px;
+    cursor: pointer; transition: all 0.3s; text-decoration: none; display: inline-block;
+  }
+  .nav-cta:hover { background: var(--gold); color: var(--dark); font-style: italic; }
+  .hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; }
+  .hamburger span { display: block; width: 24px; height: 1px; background: var(--text); transition: all 0.3s; }
+
+  /* ── HERO ── */
+  .hero {
+    position: relative; height: 100vh;
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    text-align: center; overflow: hidden;
+  }
+  .hero-bg {
+    position: absolute; inset: 0;
+    background: url('https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=1800&q=85') center/cover no-repeat;
+    filter: brightness(0.35);
+    transform: scale(1.05);
+    transition: transform 8s ease;
+  }
+  .hero:hover .hero-bg { transform: scale(1.0); }
+  .hero-content { position: relative; z-index: 2; }
+  .hero-eyebrow {
+    font-size: 0.75rem; letter-spacing: 5px; text-transform: uppercase;
+    color: var(--gold); margin-bottom: 1.5rem;
+  }
+  .hero-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(3.5rem, 8vw, 7rem);
+    line-height: 1.05; font-weight: 400;
+    margin-bottom: 1.5rem;
+  }
+  .hero-title em { color: var(--gold); font-style: italic; }
+  .hero-subtitle {
+    font-size: 1rem; letter-spacing: 3px; text-transform: uppercase;
+    color: var(--text-muted); margin-bottom: 3rem;
+  }
+  .hero-buttons { display: flex; gap: 1.2rem; justify-content: center; flex-wrap: wrap; }
+  .btn-primary {
+    background: var(--gold); color: var(--dark);
+    padding: 1rem 2.8rem; font-size: 1rem;
+    font-family: 'Playfair Display', serif; font-style: italic;
+    text-decoration: none;
+    transition: all 0.3s; border: 1px solid var(--gold);
+    display: inline-block;
+  }
+  .btn-primary:hover { background: var(--gold-light); }
+  .btn-secondary {
+    background: transparent; color: var(--text);
+    padding: 1rem 2.8rem; font-size: 1rem;
+    font-family: 'Playfair Display', serif; font-style: italic;
+    text-decoration: none;
+    border: 1px solid rgba(232,224,208,0.3);
+    transition: all 0.3s; display: inline-block;
+  }
+  .btn-secondary:hover { border-color: var(--gold); color: var(--gold); }
+  .scroll-hint {
+    position: absolute; bottom: 2.5rem; left: 50%; transform: translateX(-50%);
+    display: flex; flex-direction: column; align-items: center; gap: 0.5rem;
+    color: var(--text-muted); font-size: 0.7rem; letter-spacing: 3px; text-transform: uppercase;
+    animation: bounce 2s infinite;
+  }
+  .scroll-hint::after {
+    content: ''; display: block; width: 1px; height: 40px;
+    background: linear-gradient(to bottom, var(--gold), transparent);
+  }
+  @keyframes bounce { 0%,100% { transform: translateX(-50%) translateY(0); } 50% { transform: translateX(-50%) translateY(6px); } }
+
+  /* ── SECTION BASE ── */
+  section { padding: 7rem 3rem; }
+  .section-eyebrow {
+    font-size: 0.7rem; letter-spacing: 5px; text-transform: uppercase;
+    color: var(--gold); margin-bottom: 1rem; display: block;
+  }
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 4vw, 3.2rem);
+    font-weight: 400; line-height: 1.2;
+    margin-bottom: 1.5rem;
+  }
+  .section-line {
+    width: 60px; height: 1px; background: var(--gold); margin-bottom: 2rem;
+  }
+
+  /* ── NOSOTROS ── */
+  .nosotros { background: var(--dark2); scroll-margin-top: 70px; }
+  .nosotros-inner {
+    max-width: 1100px; margin: 0 auto;
+    display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: center;
+  }
+  .nosotros-img-wrap { position: relative; }
+  .nosotros-img {
+    width: 100%; aspect-ratio: 3/4;
+    object-fit: cover; display: block;
+  }
+  .nosotros-img-deco {
+    position: absolute; top: -20px; left: -20px; right: 20px; bottom: 20px;
+    border: 1px solid var(--border); z-index: -1;
+  }
+  .nosotros-text p {
+    font-size: 1.05rem; line-height: 1.85; color: var(--text-muted);
+    margin-bottom: 1.2rem;
+  }
+  .nosotros-text p strong { color: var(--text); font-weight: 400; }
+  .stats { display: flex; gap: 3rem; margin-top: 2.5rem; }
+  .stat-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.5rem; color: var(--gold); display: block;
+  }
+  .stat-label { font-size: 0.75rem; letter-spacing: 2px; text-transform: uppercase; color: var(--text-muted); }
+
+  /* ── CARTA / BOOK ── */
+  .carta { background: var(--dark); text-align: center; scroll-margin-top: 70px; }
+  .carta-inner { max-width: 1200px; margin: 0 auto; }
+  .carta-intro { font-size: 1rem; color: var(--text-muted); max-width: 500px; margin: 0 auto 4rem; line-height: 1.7; }
+  .book-wrap {
+    display: flex; justify-content: center; align-items: center;
+    position: relative; min-height: 660px;
+  }
+  #book-container {
+    width: 960px; height: 640px;
+    box-shadow: -24px 24px 70px rgba(0,0,0,0.85), 24px 24px 70px rgba(0,0,0,0.55);
+  }
+  .page {
+    background: #f5f0e8;
+    color: #1a1209;
+    overflow: hidden;
+  }
+  .page-inner {
+    padding: 40px 36px;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    font-family: 'Inter', sans-serif;
+  }
+  .page-cover {
+    background: linear-gradient(160deg, #1a0f00 0%, #0d0d0d 60%, #1a1000 100%);
+    color: var(--text);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .page-cover::before {
+    content: '';
+    position: absolute; inset: 12px;
+    border: 1px solid rgba(201,168,76,0.35);
+    pointer-events: none;
+  }
+  .page-cover::after {
+    content: '';
+    position: absolute; inset: 18px;
+    border: 1px solid rgba(201,168,76,0.15);
+    pointer-events: none;
+  }
+  .cover-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.8rem; color: var(--gold);
+    letter-spacing: 4px; margin-bottom: 0.3rem;
+  }
+  .cover-sub {
+    font-size: 0.65rem; letter-spacing: 5px; text-transform: uppercase;
+    color: rgba(201,168,76,0.6); margin-bottom: 2rem;
+  }
+  .cover-divider {
+    width: 50px; height: 1px; background: var(--gold);
+    margin: 0 auto 2rem;
+  }
+  .cover-text {
+    font-family: 'Playfair Display', serif;
+    font-style: italic; font-size: 1.1rem;
+    color: rgba(232,224,208,0.7); max-width: 200px;
+    line-height: 1.6;
+  }
+  .cover-year {
+    position: absolute; bottom: 40px;
+    font-size: 0.65rem; letter-spacing: 4px;
+    color: rgba(201,168,76,0.5); text-transform: uppercase;
+  }
+
+  /* BACK COVER */
+  .page-back {
+    background: linear-gradient(160deg, #0d0d0d 0%, #1a0f00 100%);
+    color: var(--text);
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .page-back::before {
+    content: '';
+    position: absolute; inset: 12px;
+    border: 1px solid rgba(201,168,76,0.25);
+  }
+  .back-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 2rem; color: var(--gold); letter-spacing: 3px;
+    margin-bottom: 1rem;
+  }
+  .back-info {
+    font-size: 0.8rem; color: var(--text-muted);
+    line-height: 2; letter-spacing: 0.5px;
+  }
+  .back-divider { width: 40px; height: 1px; background: var(--gold); margin: 1.2rem auto; }
+
+  /* INNER PAGES */
+  .page-section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.5rem; font-weight: 400;
+    color: #2a1a05; margin-bottom: 0.3rem;
+  }
+  .page-section-line {
+    width: 30px; height: 1px; background: #c9a84c;
+    margin-bottom: 1.2rem;
+  }
+  .menu-item {
+    display: flex; justify-content: space-between; align-items: baseline;
+    margin-bottom: 0.85rem; gap: 0.5rem;
+  }
+  .menu-item-left { flex: 1; }
+  .menu-item-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 0.95rem; font-weight: 400; color: #1a1209;
+  }
+  .menu-item-desc {
+    font-size: 0.7rem; color: #7a6a50; margin-top: 0.1rem; font-style: italic;
+  }
+  .menu-dots {
+    flex: 1; border-bottom: 1px dotted #c9a84c55;
+    margin: 0 0.5rem; margin-bottom: 4px;
+  }
+  .menu-price {
+    font-family: 'Playfair Display', serif;
+    font-size: 0.9rem; color: #8b6914; white-space: nowrap;
+  }
+  .page-footer-note {
+    margin-top: auto; padding-top: 0.8rem;
+    border-top: 1px solid #c9a84c30;
+    font-size: 0.62rem; color: #9a8060; font-style: italic;
+    text-align: center;
+  }
+  .page-num {
+    text-align: right; font-size: 0.65rem;
+    color: #c9a84c99; margin-bottom: 0.8rem;
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+  }
+
+  .book-nav {
+    display: flex; justify-content: center; align-items: center;
+    gap: 1.5rem; margin-top: 2.5rem;
+  }
+  .book-btn {
+    background: transparent; border: 1px solid var(--border);
+    color: var(--gold); width: 48px; height: 48px;
+    font-size: 1.2rem; cursor: pointer;
+    transition: all 0.3s; display: flex; align-items: center; justify-content: center;
+  }
+  .book-btn:hover { background: var(--gold); color: var(--dark); border-color: var(--gold); }
+  .book-page-count {
+    font-size: 0.75rem; letter-spacing: 2px; color: var(--text-muted);
+  }
+
+  /* Mobile carta */
+  .carta-mobile { display: none; }
+  .carta-mobile-item {
+    background: var(--dark3); border: 1px solid var(--border);
+    margin-bottom: 2rem; padding: 2rem;
+  }
+  .carta-mobile-section {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.3rem; color: var(--gold);
+    margin-bottom: 1rem; padding-bottom: 0.5rem;
+    border-bottom: 1px solid var(--border);
+  }
+
+  /* ── GALERÍA ── */
+  .galeria { background: var(--dark2); scroll-margin-top: 70px; }
+  .galeria-inner { max-width: 1200px; margin: 0 auto; }
+  .galeria-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    grid-template-rows: 280px 280px;
+    gap: 8px; margin-top: 3rem;
+  }
+  .galeria-item { overflow: hidden; position: relative; cursor: pointer; }
+  .galeria-item:first-child { grid-row: 1 / 3; }
+  .galeria-item img {
+    width: 100%; height: 100%;
+    object-fit: cover;
+    transition: transform 0.6s ease;
+    display: block;
+  }
+  .galeria-item:hover img { transform: scale(1.06); }
+  .galeria-overlay {
+    position: absolute; inset: 0;
+    background: linear-gradient(to top, rgba(0,0,0,0.6) 0%, transparent 60%);
+    opacity: 0; transition: opacity 0.3s;
+    display: flex; align-items: flex-end; padding: 1.5rem;
+  }
+  .galeria-item:hover .galeria-overlay { opacity: 1; }
+  .galeria-overlay span {
+    font-family: 'Playfair Display', serif;
+    font-size: 0.9rem; color: var(--text); font-style: italic;
+  }
+
+  /* ── RESERVAS ── */
+  .reservas { background: var(--dark); scroll-margin-top: 70px; }
+  .reservas-inner {
+    max-width: 900px; margin: 0 auto;
+    display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: start;
+  }
+  .reservas-info { padding-top: 1rem; }
+  .reservas-info p { color: var(--text-muted); line-height: 1.8; margin-bottom: 2rem; }
+  .contact-item {
+    display: flex; gap: 1rem; align-items: flex-start;
+    margin-bottom: 1.2rem;
+  }
+  .contact-icon { color: var(--gold); font-size: 1rem; margin-top: 2px; min-width: 20px; }
+  .contact-text { font-size: 0.9rem; line-height: 1.6; }
+  .contact-text strong { display: block; font-weight: 500; font-size: 0.75rem; letter-spacing: 1px; text-transform: uppercase; margin-bottom: 0.2rem; color: var(--text-muted); }
+  .form-group { margin-bottom: 1.2rem; }
+  .form-group label {
+    display: block; font-size: 0.7rem; letter-spacing: 2px;
+    text-transform: uppercase; color: var(--text-muted); margin-bottom: 0.5rem;
+  }
+  .form-group input,
+  .form-group select,
+  .form-group textarea {
+    width: 100%; background: var(--dark3);
+    border: 1px solid var(--border); color: var(--text);
+    padding: 0.9rem 1rem; font-family: 'Inter', sans-serif;
+    font-size: 0.9rem; font-weight: 300;
+    transition: border-color 0.3s; outline: none;
+  }
+  .form-group input:focus,
+  .form-group select:focus,
+  .form-group textarea:focus { border-color: var(--gold); }
+  .form-group select option { background: var(--dark); }
+  .form-group textarea { resize: none; height: 90px; }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 0.8rem; }
+  .btn-submit {
+    width: 100%; background: var(--gold); color: var(--dark);
+    border: none; padding: 1rem;
+    font-family: 'Playfair Display', serif; font-style: italic;
+    font-size: 1.05rem; cursor: pointer; transition: background 0.3s;
+  }
+  .btn-submit:hover { background: var(--gold-light); }
+  .form-note { font-size: 0.72rem; color: var(--text-muted); margin-top: 0.8rem; text-align: center; }
+
+  /* ── FOOTER ── */
+  footer {
+    background: #080808;
+    border-top: 1px solid var(--border);
+    padding: 3rem;
+    display: flex; flex-direction: column; align-items: center; gap: 1.5rem;
+    text-align: center;
+  }
+  .footer-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.8rem; color: var(--gold); letter-spacing: 3px;
+  }
+  .footer-tagline {
+    font-size: 0.75rem; letter-spacing: 3px; text-transform: uppercase;
+    color: var(--text-muted);
+  }
+  .footer-divider { width: 1px; height: 30px; background: var(--border); }
+  .footer-links { display: flex; gap: 2rem; }
+  .footer-links a {
+    color: var(--text-muted); text-decoration: none;
+    font-size: 0.8rem; transition: color 0.3s;
+  }
+  .footer-links a:hover { color: var(--gold); }
+  .footer-copy { font-size: 0.72rem; color: #444; }
+
+  /* ── WHATSAPP FLOAT ── */
+  .wa-float {
+    position: fixed; bottom: 2rem; right: 2rem; z-index: 200;
+    background: #1a9e52; color: white;
+    padding: 0.85rem 1.6rem;
+    border-radius: 50px;
+    display: flex; align-items: center; gap: 0.6rem;
+    text-decoration: none;
+    box-shadow: 0 4px 24px rgba(26,158,82,0.45);
+    transition: transform 0.3s, box-shadow 0.3s;
+    animation: wa-pulse 3s infinite 4s;
+  }
+  .wa-float:hover { transform: translateY(-3px); box-shadow: 0 8px 32px rgba(26,158,82,0.65); }
+  .wa-icon {
+    font-size: 1.15rem; line-height: 1;
+    flex-shrink: 0;
+  }
+  .wa-text {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: 1rem;
+    white-space: nowrap;
+    letter-spacing: 0.3px;
+  }
+  @keyframes wa-pulse {
+    0%,100% { box-shadow: 0 4px 24px rgba(26,158,82,0.45); }
+    50% { box-shadow: 0 4px 36px rgba(26,158,82,0.75); }
+  }
+
+  /* ── REVEAL ANIMATION ── */
+  .reveal {
+    opacity: 0; transform: translateY(30px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 900px) {
+    nav { padding: 1rem 1.5rem; }
+    .nav-links, .nav-cta { display: none; }
+    .hamburger { display: flex; }
+    section { padding: 5rem 1.5rem; }
+    .nosotros-inner { grid-template-columns: 1fr; gap: 3rem; }
+    .nosotros-img { aspect-ratio: 16/9; }
+    .reservas-inner { grid-template-columns: 1fr; gap: 3rem; }
+    .galeria-grid {
+      grid-template-columns: 1fr 1fr;
+      grid-template-rows: auto;
+    }
+    .galeria-item:first-child { grid-row: auto; }
+    #book-container, .book-wrap { display: none; }
+    .carta-mobile { display: block; }
+    .book-nav { display: none; }
+  }
+
+  @media (max-width: 600px) {
+    .hero-buttons { flex-direction: column; align-items: center; }
+    .stats { gap: 2rem; }
+    .form-row { grid-template-columns: 1fr; }
+    .galeria-grid { grid-template-columns: 1fr; }
+    footer { padding: 2rem 1.5rem; }
+    .footer-links { flex-wrap: wrap; justify-content: center; gap: 1rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="navbar">
+  <a href="#inicio" class="nav-logo">A Lareira</a>
+  <ul class="nav-links">
+    <li><a href="#nosotros">Nosotros</a></li>
+    <li><a href="carta.html">La Carta</a></li>
+    <li><a href="#galeria">Galería</a></li>
+    <li><a href="#reservas">Reservas</a></li>
+  </ul>
+  <a href="#reservas" class="nav-cta">Reservar</a>
+  <div class="hamburger" id="hamburger" onclick="toggleMenu()">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="inicio">
+  <div class="hero-bg"></div>
+  <div class="hero-content">
+    <p class="hero-eyebrow">Lugo, Galicia · Desde 1987</p>
+    <h1 class="hero-title">A <em>Lareira</em></h1>
+    <p class="hero-subtitle">Cocina gallega de siempre</p>
+    <div class="hero-buttons">
+      <a href="carta.html" class="btn-primary">Ver la Carta</a>
+      <a href="#reservas" class="btn-secondary">Reservar Mesa</a>
+    </div>
+  </div>
+  <div class="scroll-hint">Descubrir</div>
+</section>
+
+<!-- NOSOTROS -->
+<section class="nosotros" id="nosotros">
+  <div class="nosotros-inner">
+    <div class="nosotros-img-wrap reveal">
+      <div class="nosotros-img-deco"></div>
+      <img class="nosotros-img"
+        src="https://images.unsplash.com/photo-1424847651672-bf20a4b0982b?w=800&q=80"
+        alt="Interior del restaurante A Lareira" loading="lazy">
+    </div>
+    <div class="nosotros-text reveal">
+      <span class="section-eyebrow">Nuestra historia</span>
+      <h2 class="section-title">Tres generaciones<br>alrededor del fuego</h2>
+      <div class="section-line"></div>
+      <p>
+        A Lareira nació en 1987 de la mano de <strong>Carmen y José</strong>,
+        con la firme convicción de que la mejor cocina es la que recuerda a casa.
+        Hoy, su nieta Elena continúa esa tradición en cada plato.
+      </p>
+      <p>
+        Trabajamos con <strong>productores locales</strong> de la Terra Chá,
+        pescados de la lonja de Burela y carnes gallegas de la máxima calidad.
+        Sin artificios. Solo <strong>producto, técnica y memoria</strong>.
+      </p>
+      <div class="stats">
+        <div>
+          <span class="stat-num">37</span>
+          <span class="stat-label">años de historia</span>
+        </div>
+        <div>
+          <span class="stat-num">100%</span>
+          <span class="stat-label">producto local</span>
+        </div>
+        <div>
+          <span class="stat-num">3ª</span>
+          <span class="stat-label">generación</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CARTA -->
+<section class="carta" id="carta">
+  <div class="carta-inner">
+    <span class="section-eyebrow reveal">La carta</span>
+    <h2 class="section-title reveal">Nuestra cocina</h2>
+    <div class="section-line" style="margin: 0 auto 1rem;" class="reveal"></div>
+    <p class="carta-intro reveal">Pasa las páginas y descubre nuestra propuesta.<br>Temporada primavera–verano 2026.</p>
+
+    <!-- BOOK (desktop) -->
+    <div class="book-wrap reveal">
+      <div id="book-container"></div>
+    </div>
+    <div class="book-nav">
+      <button class="book-btn" id="btn-prev" title="Página anterior">&#8592;</button>
+      <span class="book-page-count" id="page-count">1 / 7</span>
+      <button class="book-btn" id="btn-next" title="Página siguiente">&#8594;</button>
+    </div>
+
+    <!-- MOBILE FALLBACK -->
+    <div class="carta-mobile">
+      <div class="carta-mobile-item">
+        <div class="carta-mobile-section">Entrantes</div>
+        <div class="menu-item"><div class="menu-item-left"><div class="menu-item-name">Pimientos de Padrón</div><div class="menu-item-desc">Fritos en aceite de oliva virgen, sal en escamas</div></div><div class="menu-dots"></div><div class="menu-price">6€</div></div>
+        <div class="menu-item"><div class="menu-item-left"><div class="menu-item-name">Empanada de zamburiñas</div><div class="menu-item-desc">Receta de la casa, masa artesanal</div></div><div class="menu-dots"></div><div class="menu-price">10€</div></div>
+        <div class="menu-item"><div class="menu-item-left"><div class="menu-item-name">Caldo gallego</div><div class="menu-item-desc">Grelos, patata, unto y chorizo</div></div><div class="menu-dots"></div><div class="menu-price">7€</div></div>
+        <div class="menu-item"><div class="menu-item-left"><div class="menu-item-name">Queso de tetilla con miel</div><div class="menu-item-desc">Miel de eucalipto de Pontevedra</div></div><div class="menu-dots"></div><div class="menu-price">8€</div></div>
+      </div>
+      <div class="carta-mobile-item">
+        <div class="carta-mobile-section">Del Mar</div>
+        <div class="menu-item"><div class="menu-item-left"><div class="menu-item-name">Pulpo á feira</div><div class="menu-item-desc">Pulpo cocido, pimentón, aceite, patata cachelos</div></div><div class="menu-dots"></div><div class="menu-price">16€</div></div>
+        <div class="menu-item"><div class="menu-item-left"><div class="menu-item-name">Merluza a la gallega</div><div class="menu-item-desc">Con patatas, aceite y pimentón de la Vera</div></div><div class="menu-dots"></div><div class="menu-price">18€</div></div>
+        <div class="menu-item"><div class="menu-item-left"><div class="menu-item-name">Vieiras gratinadas</div><div class="menu-item-desc">Con cebolla pochada y pan rallado dorado</div></div><div class="menu-dots"></div><div class="menu-price">22€</div></div>
+      </div>
+      <div class="carta-mobile-item">
+        <div class="carta-mobile-section">De la Tierra</div>
+        <div class="menu-item"><div class="menu-item-left"><div class="menu-item-name">Chuletón de buey</div><div class="menu-item-desc">600g, brasa de roble, chimichurri de la casa</div></div><div class="menu-dots"></div><div class="menu-price">28€</div></div>
+        <div class="menu-item"><div class="menu-item-left"><div class="menu-item-name">Lacón con grelos</div><div class="menu-item-desc">Plato tradicional gallego de temporada</div></div><div class="menu-dots"></div><div class="menu-price">15€</div></div>
+      </div>
+      <div class="carta-mobile-item">
+        <div class="carta-mobile-section">Postres y Vinos</div>
+        <div class="menu-item"><div class="menu-item-left"><div class="menu-item-name">Tarta de Santiago</div><div class="menu-item-desc">Receta tradicional, almendra con IGP</div></div><div class="menu-dots"></div><div class="menu-price">5€</div></div>
+        <div class="menu-item"><div class="menu-item-left"><div class="menu-item-name">Filloas con nata</div><div class="menu-item-desc">Nata fresca de la comarca</div></div><div class="menu-dots"></div><div class="menu-price">5€</div></div>
+        <div class="menu-item"><div class="menu-item-left"><div class="menu-item-name">Albariño Rías Baixas</div><div class="menu-item-desc">Botella / Copa</div></div><div class="menu-dots"></div><div class="menu-price">18€ / 4€</div></div>
+        <div class="menu-item"><div class="menu-item-left"><div class="menu-item-name">Mencía Ribeira Sacra</div><div class="menu-item-desc">Botella / Copa</div></div><div class="menu-dots"></div><div class="menu-price">20€ / 4€</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- GALERÍA -->
+<section class="galeria" id="galeria">
+  <div class="galeria-inner">
+    <div class="reveal">
+      <span class="section-eyebrow">Momentos</span>
+      <h2 class="section-title">Galería</h2>
+      <div class="section-line"></div>
+    </div>
+    <div class="galeria-grid reveal">
+      <div class="galeria-item">
+        <img src="https://images.unsplash.com/photo-1555396273-367ea4eb4db5?w=800&q=80" alt="Ambiente del restaurante" loading="lazy">
+        <div class="galeria-overlay"><span>El rincón de siempre</span></div>
+      </div>
+      <div class="galeria-item">
+        <img src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=600&q=80" alt="Pulpo a la gallega" loading="lazy">
+        <div class="galeria-overlay"><span>Pulpo á feira</span></div>
+      </div>
+      <div class="galeria-item">
+        <img src="https://images.unsplash.com/photo-1547592180-85f173990554?w=600&q=80" alt="Vieiras" loading="lazy">
+        <div class="galeria-overlay"><span>Vieiras de la ría</span></div>
+      </div>
+      <div class="galeria-item">
+        <img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=600&q=80" alt="Interior restaurante" loading="lazy">
+        <div class="galeria-overlay"><span>Ambiente íntimo</span></div>
+      </div>
+      <div class="galeria-item">
+        <img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=600&q=80" alt="Chuletón" loading="lazy">
+        <div class="galeria-overlay"><span>Chuletón de buey</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- RESERVAS -->
+<section class="reservas" id="reservas">
+  <div class="reservas-inner">
+    <div class="reservas-info reveal">
+      <span class="section-eyebrow">Contacto</span>
+      <h2 class="section-title">Reserva tu mesa</h2>
+      <div class="section-line"></div>
+      <p>Reserva con antelación y asegura tu sitio. Para grupos de más de 8 personas, llámanos directamente.</p>
+      <div class="contact-item">
+        <div class="contact-icon">📍</div>
+        <div class="contact-text">
+          <strong>Dirección</strong>
+          Rúa Nosa Señora dos Ollos Grandes, 12<br>27001 Lugo, Galicia
+        </div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-icon">📞</div>
+        <div class="contact-text">
+          <strong>Teléfono</strong>
+          +34 982 000 000
+        </div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-icon">🕐</div>
+        <div class="contact-text">
+          <strong>Horario</strong>
+          Mar–Dom: 13:30–16:00 · 21:00–23:30<br>
+          Lunes cerrado
+        </div>
+      </div>
+    </div>
+    <div class="reveal">
+      <form id="reserva-form" onsubmit="handleReserva(event)">
+        <div class="form-row">
+          <div class="form-group">
+            <label>Nombre</label>
+            <input type="text" placeholder="Tu nombre" required>
+          </div>
+          <div class="form-group">
+            <label>Teléfono</label>
+            <input type="tel" placeholder="+34 600 000 000" required>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Fecha</label>
+            <input type="date" required>
+          </div>
+          <div class="form-group">
+            <label>Hora</label>
+            <select required>
+              <option value="">Seleccionar</option>
+              <option>13:30</option><option>14:00</option><option>14:30</option>
+              <option>15:00</option><option>15:30</option>
+              <option>21:00</option><option>21:30</option>
+              <option>22:00</option><option>22:30</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Comensales</label>
+          <select required>
+            <option value="">Nº de personas</option>
+            <option>1 persona</option><option>2 personas</option>
+            <option>3 personas</option><option>4 personas</option>
+            <option>5 personas</option><option>6 personas</option>
+            <option>7 personas</option><option>8 personas</option>
+            <option>+8 personas (llamar)</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Notas (opcional)</label>
+          <textarea placeholder="Alergias, ocasión especial, preferencias..."></textarea>
+        </div>
+        <button type="submit" class="btn-submit">Solicitar Reserva</button>
+        <p class="form-note">Recibirás confirmación en menos de 2 horas</p>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">A Lareira</div>
+  <div class="footer-tagline">Cocina gallega · Desde 1987</div>
+  <div class="footer-divider"></div>
+  <nav class="footer-links">
+    <a href="#nosotros">Nosotros</a>
+    <a href="carta.html">La Carta</a>
+    <a href="#galeria">Galería</a>
+    <a href="#reservas">Reservas</a>
+  </nav>
+  <p class="footer-copy">© 2026 A Lareira · Todos los derechos reservados</p>
+</footer>
+
+<!-- WHATSAPP -->
+<a class="wa-float" href="https://wa.me/34982000000?text=Hola%2C%20quisiera%20reservar%20una%20mesa" target="_blank" title="Reservar por WhatsApp">
+  <span class="wa-icon">💬</span>
+  <span class="wa-text">Reserva tu cita</span>
+</a>
+
+<!-- PAGE FLIP JS -->
+<script src="https://cdn.jsdelivr.net/npm/page-flip@2.0.7/dist/js/page-flip.browser.js"></script>
+
+<script>
+// ── NAV SCROLL ──
+const navbar = document.getElementById('navbar');
+window.addEventListener('scroll', () => {
+  navbar.classList.toggle('scrolled', window.scrollY > 60);
+});
+
+// ── MOBILE MENU ──
+function toggleMenu() {
+  const links = document.querySelector('.nav-links');
+  const cta = document.querySelector('.nav-cta');
+  if (links) {
+    const open = links.style.display === 'flex';
+    links.style.cssText = open ? '' : 'display:flex;flex-direction:column;position:absolute;top:70px;left:0;right:0;background:rgba(13,13,13,0.97);padding:2rem 3rem;gap:1.5rem;border-bottom:1px solid rgba(201,168,76,0.2)';
+    if (cta) cta.style.display = open ? '' : 'none';
+  }
+}
+
+// ── SCROLL REVEAL ──
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); } });
+}, { threshold: 0.12 });
+document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+// ── BOOK ──
+let pageFlip = null;
+let totalPages = 0;
+
+function buildBookHTML() {
+  // Cover
+  const cover = document.createElement('div');
+  cover.className = 'page page-cover';
+  cover.innerHTML = `
+    <div class="cover-logo">A Lareira</div>
+    <div class="cover-sub">Lugo · Galicia</div>
+    <div class="cover-divider"></div>
+    <div class="cover-text">La cocina de siempre, con el alma de siempre</div>
+    <div class="cover-year">Temporada 2026</div>
+  `;
+
+  // Page 1: Entrantes
+  const p1 = document.createElement('div');
+  p1.className = 'page';
+  p1.innerHTML = `<div class="page-inner">
+    <div class="page-num">Entrantes</div>
+    <div class="page-section-title">Para empezar</div>
+    <div class="page-section-line"></div>
+    <div class="menu-item"><div class="menu-item-left"><div class="menu-item-name">Pimientos de Padrón</div><div class="menu-item-desc">Fritos en aceite de oliva virgen extra, sal en escamas</div></div><div class="menu-dots"></div><div class="menu-price">6€</div></div>
+    <div class="menu-item"><div class="menu-item-left"><div class="menu-item-name">Empanada de zamburiñas</div><div class="menu-item-desc">Masa artesanal, receta de Carmen desde 1987</div></div><div class="menu-dots"></div><div class="menu-price">10€</div></div>
+    <div class="menu-item"><div class="menu-item-left"><div class="menu-item-name">Caldo gallego</div><div class="menu-item-desc">Grelos, patata, unto y chorizo casero</div></div><div class="menu-dots"></div><div class="menu-price">7€</div></div>
+    <div class="menu-item"><div class="menu-item-left"><div class="menu-item-name">Queso de tetilla con miel</div><div class="menu-item-desc">Queso DO Tetilla, miel de eucalipto de Pontevedra</div></div><div class="menu-dots"></div><div class="menu-price">8€</div></div>
+    <div class="menu-item"><div class="menu-item-left"><div class="menu-item-name">Berberechos al vapor</div><div class="menu-item-desc">Berberechos de las rías, limón y perejil</div></div><div class="menu-dots"></div><div class="menu-price">12€</div></div>
+    <div class="menu-item"><div class="menu-item-left"><div class="menu-item-name">Croquetas de bacalao</div><div class="menu-item-desc">Bechamel suave, bacalao desalado de Noruega (6 uds)</div></div><div class="menu-dots"></div><div class="menu-price">9€</div></div>
+    <div class="page-footer-note">Todos nuestros productos son frescos y de temporada · Alérgenos disponibles bajo petición</div>
+  </div>`;
+
+  // Page 2: Del Mar
+  const p2 = document.createElement('div');
+  p2.className = 'page';
+  p2.innerHTML = `<div class="page-inner">
+    <div class="page-num">Del Mar</div>
+    <div class="page-section-title">Del Mar</div>
+    <div class="page-section-line"></div>
+    <div class="menu-item"><div class="menu-item-left"><div class="menu-item-name">Pulpo á feira</div><div class="menu-item-desc">Pulpo cocido, pimentón dulce, aceite y patata cachelos</div></div><div class="menu-dots"></div><div class="menu-price">16€</div></div>
+    <div class="menu-item"><div class="menu-item-left"><div class="menu-item-name">Merluza a la gallega</div><div class="menu-item-desc">Con patatas, aceite de oliva y pimentón de la Vera</div></div><div class="menu-dots"></div><div class="menu-price">18€</div></div>
+    <div class="menu-item"><div class="menu-item-left"><div class="menu-item-name">Vieiras gratinadas</div><div class="menu-item-desc">Con cebolla pochada y pan rallado dorado (2 uds)</div></div><div class="menu-dots"></div><div class="menu-price">22€</div></div>
+    <div class="menu-item"><div class="menu-item-left"><div class="menu-item-name">Nécora cocida</div><div class="menu-item-desc">Cocida al momento, lonja de Burela</div></div><div class="menu-dots"></div><div class="menu-price">24€</div></div>
+    <div class="menu-item"><div class="menu-item-left"><div class="menu-item-name">Rodaballo a la plancha</div><div class="menu-item-desc">Con patatas panadera y salsa verde de la casa</div></div><div class="menu-dots"></div><div class="menu-price">26€</div></div>
+    <div class="page-footer-note">Pescado fresco diario de la lonja de Burela · Precios según mercado señalados en pizarra</div>
+  </div>`;
+
+  // Page 3: De la Tierra
+  const p3 = document.createElement('div');
+  p3.className = 'page';
+  p3.innerHTML = `<div class="page-inner">
+    <div class="page-num">De la Tierra</div>
+    <div class="page-section-title">De la Tierra</div>
+    <div class="page-section-line"></div>
+    <div class="menu-item"><div class="menu-item-left"><div class="menu-item-name">Chuletón de buey</div><div class="menu-item-desc">600g, brasa de roble, chimichurri de la casa</div></div><div class="menu-dots"></div><div class="menu-price">28€</div></div>
+    <div class="menu-item"><div class="menu-item-left"><div class="menu-item-name">Lacón con grelos</div><div class="menu-item-desc">Plato tradicional gallego, de temporada</div></div><div class="menu-dots"></div><div class="menu-price">15€</div></div>
+    <div class="menu-item"><div class="menu-item-left"><div class="menu-item-name">Cocido gallego</div><div class="menu-item-desc">Garbanzos, lacón, costillas, chorizo, cachelos y grelos</div></div><div class="menu-dots"></div><div class="menu-price">18€</div></div>
+    <div class="menu-item"><div class="menu-item-left"><div class="menu-item-name">Solomillo a la plancha</div><div class="menu-item-desc">Con patatas fritas y ensalada verde</div></div><div class="menu-dots"></div><div class="menu-price">20€</div></div>
+    <div class="menu-item"><div class="menu-item-left"><div class="menu-item-name">Pollo de corral al horno</div><div class="menu-item-desc">Con patatas y pimientos asados</div></div><div class="menu-dots"></div><div class="menu-price">14€</div></div>
+    <div class="page-footer-note">Carnes gallegas IGP · Procedencia certificada disponible bajo petición</div>
+  </div>`;
+
+  // Page 4: Postres
+  const p4 = document.createElement('div');
+  p4.className = 'page';
+  p4.innerHTML = `<div class="page-inner">
+    <div class="page-num">Postres</div>
+    <div class="page-section-title">Postres</div>
+    <div class="page-section-line"></div>
+    <div class="menu-item"><div class="menu-item-left"><div class="menu-item-name">Tarta de Santiago</div><div class="menu-item-desc">Receta tradicional, almendra con IGP Galicia</div></div><div class="menu-dots"></div><div class="menu-price">5€</div></div>
+    <div class="menu-item"><div class="menu-item-left"><div class="menu-item-name">Filloas con nata</div><div class="menu-item-desc">Filloas artesanales con nata fresca de la comarca</div></div><div class="menu-dots"></div><div class="menu-price">5€</div></div>
+    <div class="menu-item"><div class="menu-item-left"><div class="menu-item-name">Leche frita</div><div class="menu-item-desc">Canela y azúcar, receta de abuela</div></div><div class="menu-dots"></div><div class="menu-price">4€</div></div>
+    <div class="menu-item"><div class="menu-item-left"><div class="menu-item-name">Queso con membrillo</div><div class="menu-item-desc">Tetilla y San Simón da Costa con membrillo casero</div></div><div class="menu-dots"></div><div class="menu-price">6€</div></div>
+    <div class="menu-item"><div class="menu-item-left"><div class="menu-item-name">Crema de orujo</div><div class="menu-item-desc">Para terminar como Dios manda</div></div><div class="menu-dots"></div><div class="menu-price">3€</div></div>
+    <div style="margin-top:auto; padding-top:1rem; border-top:1px solid #c9a84c20">
+      <div style="font-family:'Playfair Display',serif;font-size:0.85rem;font-style:italic;color:#4a3a20;margin-bottom:0.6rem">Menú del día · 14€</div>
+      <div style="font-size:0.72rem;color:#7a6a50;line-height:1.6">Primer plato + Segundo + Postre o café<br>Pan y bebida incluidos · De lunes a viernes</div>
+    </div>
+  </div>`;
+
+  // Page 5: Vinos
+  const p5 = document.createElement('div');
+  p5.className = 'page';
+  p5.innerHTML = `<div class="page-inner">
+    <div class="page-num">Bodega</div>
+    <div class="page-section-title">Nuestra Bodega</div>
+    <div class="page-section-line"></div>
+    <div style="font-size:0.72rem;color:#7a6a50;font-style:italic;margin-bottom:1rem;">Una selección de vinos gallegos para acompañar cada plato</div>
+    <div class="menu-item"><div class="menu-item-left"><div class="menu-item-name">Albariño Rías Baixas</div><div class="menu-item-desc">Fresco y afrutado, ideal para mariscos</div></div><div class="menu-dots"></div><div class="menu-price">18€ / 4€</div></div>
+    <div class="menu-item"><div class="menu-item-left"><div class="menu-item-name">Godello Valdeorras</div><div class="menu-item-desc">Elegante y mineral</div></div><div class="menu-dots"></div><div class="menu-price">20€ / 4€</div></div>
+    <div class="menu-item"><div class="menu-item-left"><div class="menu-item-name">Mencía Ribeira Sacra</div><div class="menu-item-desc">Tinto ligero con notas a fruta roja</div></div><div class="menu-dots"></div><div class="menu-price">20€ / 4€</div></div>
+    <div class="menu-item"><div class="menu-item-left"><div class="menu-item-name">Mencía Bierzo Reserva</div><div class="menu-item-desc">Con cuerpo, para carnes a la brasa</div></div><div class="menu-dots"></div><div class="menu-price">28€ / 5€</div></div>
+    <div class="menu-item"><div class="menu-item-left"><div class="menu-item-name">Ribeiro tinto</div><div class="menu-item-desc">Joven y fresco, el vino de la casa</div></div><div class="menu-dots"></div><div class="menu-price">12€ / 2.5€</div></div>
+    <div class="menu-item"><div class="menu-item-left"><div class="menu-item-name">Caña de cerveza</div></div><div class="menu-dots"></div><div class="menu-price">2€</div></div>
+    <div class="page-footer-note">Botella / Copa · Carta de vinos completa disponible bajo petición</div>
+  </div>`;
+
+  // Back cover
+  const back = document.createElement('div');
+  back.className = 'page page-back';
+  back.innerHTML = `
+    <div class="back-logo">A Lareira</div>
+    <div class="back-divider"></div>
+    <div class="back-info">
+      Rúa Nosa Señora dos Ollos Grandes, 12<br>
+      27001 Lugo, Galicia<br><br>
+      +34 982 000 000<br>
+      restaurante@alareira.com<br><br>
+      Mar–Dom: 13:30–16:00 · 21:00–23:30<br>
+      <em style="font-size:0.72rem">Lunes cerrado</em>
+    </div>
+    <div class="back-divider"></div>
+    <div style="font-size:0.65rem;color:rgba(201,168,76,0.5);letter-spacing:3px;text-transform:uppercase">Desde 1987</div>
+  `;
+
+  return [cover, p1, p2, p3, p4, p5, back];
+}
+
+function initBook() {
+  const container = document.getElementById('book-container');
+  if (!container) return;
+
+  const pages = buildBookHTML();
+  pages.forEach(p => container.appendChild(p));
+  totalPages = pages.length;
+
+  if (typeof St === 'undefined' || !St.PageFlip) {
+    console.warn('PageFlip not loaded');
+    return;
+  }
+
+  pageFlip = new St.PageFlip(container, {
+    width: 480,
+    height: 640,
+    size: 'fixed',
+    minWidth: 360,
+    maxWidth: 480,
+    minHeight: 500,
+    maxHeight: 640,
+    maxShadowOpacity: 0.6,
+    showCover: true,
+    mobileScrollSupport: false,
+    flippingTime: 700,
+    useMouseEvents: true,
+    swipeDistance: 30,
+    clickEventForward: true,
+    usePortrait: false,
+    startZIndex: 0,
+    autoSize: false,
+    drawShadow: true,
+    startPage: 0
+  });
+
+  pageFlip.loadFromHTML(container.querySelectorAll('.page'));
+
+  pageFlip.on('flip', (e) => {
+    const cur = e.data + 1;
+    document.getElementById('page-count').textContent = `${cur} / ${totalPages}`;
+  });
+
+  document.getElementById('btn-prev').addEventListener('click', () => pageFlip.flipPrev());
+  document.getElementById('btn-next').addEventListener('click', () => pageFlip.flipNext());
+}
+
+// Init book after fonts + script load
+if (document.readyState === 'loading') {
+  document.addEventListener('DOMContentLoaded', initBook);
+} else {
+  initBook();
+}
+
+// ── RESERVA FORM ──
+function handleReserva(e) {
+  e.preventDefault();
+  const btn = e.target.querySelector('.btn-submit');
+  btn.textContent = '¡Reserva enviada!';
+  btn.style.background = '#2d8a4e';
+  btn.style.color = 'white';
+  setTimeout(() => {
+    btn.textContent = 'Solicitar Reserva';
+    btn.style.background = '';
+    btn.style.color = '';
+    e.target.reset();
+  }, 3500);
+}
+</script>
+</body>
+</html>

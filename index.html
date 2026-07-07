@@ -81,6 +81,20 @@
   .card a.demo{display:inline-flex;align-items:center;gap:6px;margin-top:16px;color:var(--acc);font-weight:600;font-size:.9rem;text-decoration:none}
   .card a.demo:hover{text-decoration:underline}
 
+  /* demos en vivo */
+  .demo-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+  .dcard{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:18px;padding:24px;
+    background:var(--card);text-decoration:none;color:var(--txt);transition:.25s;position:relative;overflow:hidden}
+  .dcard::before{content:"";position:absolute;inset:0;background:var(--grad);opacity:0;transition:.25s;z-index:0}
+  .dcard:hover{transform:translateY(-4px);border-color:var(--acc)}
+  .dcard>*{position:relative;z-index:1}
+  .dcard-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
+  .dico{font-size:1.7rem;line-height:1}
+  .play{font-size:.8rem;font-weight:600;color:var(--acc);border:1px solid #4de3c140;border-radius:99px;padding:4px 12px;transition:.25s}
+  .dcard:hover .play{background:var(--acc);color:#0a0c10;border-color:var(--acc)}
+  .dcard b{font-family:'Space Grotesk';font-size:1.12rem;margin-bottom:6px}
+  .dcard p{color:var(--mut);font-size:.88rem;margin:0}
+
   /* más proyectos */
   .mini-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
   .mini{border:1px solid var(--line);border-radius:14px;padding:18px;background:var(--card);transition:.2s}
@@ -113,11 +127,11 @@
 
   @media(max-width:820px){
     .grid,.stack-grid,.clist{grid-template-columns:1fr}
-    .mini-grid{grid-template-columns:1fr 1fr}
+    .mini-grid,.demo-grid{grid-template-columns:1fr 1fr}
     .stats{grid-template-columns:1fr 1fr}
     header{padding:64px 0 40px}
   }
-  @media(max-width:520px){.mini-grid{grid-template-columns:1fr}}
+  @media(max-width:520px){.mini-grid,.demo-grid{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -129,13 +143,14 @@
   <p class="sub"><b>Especialista en IA aplicada · AI Engineer.</b> Diseño, construyo y despliego sistemas con IA que producen resultado de negocio: SaaS completos, agentes, automatización, RAG e integraciones.</p>
   <p class="lema">// No investigo IA. La pongo a producir.</p>
   <div class="cta">
-    <a class="btn p" href="mailto:ivanjimenez1002@gmail.com">Contactar →</a>
+    <a class="btn p" href="#demos">Probar demos en vivo →</a>
     <a class="btn s" href="#proyectos">Ver proyectos</a>
+    <a class="btn s" href="mailto:ivanjimenez1002@gmail.com">Contactar</a>
   </div>
 
   <div class="stats">
+    <div class="stat"><b>6</b><span>demos que puedes tocar</span></div>
     <div class="stat"><b>4</b><span>SaaS en producción</span></div>
-    <div class="stat"><b>20+</b><span>proyectos entregados</span></div>
     <div class="stat"><b>11</b><span>certificaciones Anthropic</span></div>
     <div class="stat"><b>230+</b><span>agentes IA operados</span></div>
   </div>
@@ -175,6 +190,7 @@
       <div class="chead"><h3>EstateFlow — CRM inmobiliario con IA</h3><span class="badge b-cli">Entregado a cliente</span></div>
       <p>CRM multitenant para grupo inmobiliario: leads, tareas, reuniones y una capa de IA transversal que asiste en toda la aplicación. Entregado, cobrado y en uso real.</p>
       <div class="chips"><span class="chip">Next.js</span><span class="chip">Multitenancy</span><span class="chip">IA transversal</span><span class="chip">Automatizaciones</span></div>
+      <a class="demo" href="demos/crm-inmobiliario/" target="_blank" rel="noopener">Ver demo del CRM ↗</a>
     </div>
 
     <div class="card">
@@ -193,8 +209,46 @@
       <div class="chead"><h3>Carta digital interactiva</h3><span class="badge b-demo">Demo pública</span></div>
       <p>Carta de restaurante con pase de página realista, ficha por plato, iconos de alérgenos con aviso legal (UE 1169/2011) y despliegue a URL pública con QR. En producción para un restaurante real.</p>
       <div class="chips"><span class="chip">JS</span><span class="chip">StPageFlip</span><span class="chip">GitHub Pages</span><span class="chip">QR</span></div>
-      <a class="demo" href="https://aetheriaagency.github.io/carta-demo/" target="_blank" rel="noopener">Ver demo en vivo ↗</a>
+      <a class="demo" href="demos/carta-digital/" target="_blank" rel="noopener">Ver carta con pase de página ↗</a>
     </div>
+  </div>
+</section>
+
+<section id="demos" class="wrap">
+  <div class="kicker">Demos en vivo</div>
+  <h2>No te lo cuento — pruébalo</h2>
+  <p class="lead">Seis piezas reales que puedes abrir y tocar ahora mismo. Se abren en una pestaña nueva.</p>
+  <div class="demo-grid">
+    <a class="dcard" href="demos/crm-inmobiliario/" target="_blank" rel="noopener">
+      <span class="dcard-top"><span class="dico">📊</span><span class="play">Abrir ↗</span></span>
+      <b>CRM Inmobiliario</b>
+      <p>Dashboard interactivo: leads, propiedades y clientes. Navega el panel completo.</p>
+    </a>
+    <a class="dcard" href="https://aetheriaagency.github.io/carta-demo/" target="_blank" rel="noopener">
+      <span class="dcard-top"><span class="dico">🍝</span><span class="play">Abrir ↗</span></span>
+      <b>Carta digital — Trattoria</b>
+      <p>Menú de restaurante con fichas de plato, alérgenos y aviso legal UE. En producción.</p>
+    </a>
+    <a class="dcard" href="demos/carta-digital/" target="_blank" rel="noopener">
+      <span class="dcard-top"><span class="dico">📖</span><span class="play">Abrir ↗</span></span>
+      <b>Carta con pase de página</b>
+      <p>Versión "libro": pasa las hojas como si fuera papel. Efecto page-flip real.</p>
+    </a>
+    <a class="dcard" href="demos/web-restaurante/" target="_blank" rel="noopener">
+      <span class="dcard-top"><span class="dico">🍽️</span><span class="play">Abrir ↗</span></span>
+      <b>Web de restaurante</b>
+      <p>Landing completa para hostelería: hero, carta, reservas por WhatsApp y galería.</p>
+    </a>
+    <a class="dcard" href="demos/landing-empenos/" target="_blank" rel="noopener">
+      <span class="dcard-top"><span class="dico">💎</span><span class="play">Abrir ↗</span></span>
+      <b>Landing de negocio local</b>
+      <p>Web de captación para casa de compraventa: catálogo, tasación y contacto directo.</p>
+    </a>
+    <a class="dcard" href="demos/avatar-3d/" target="_blank" rel="noopener">
+      <span class="dcard-top"><span class="dico">🤖</span><span class="play">Abrir ↗</span></span>
+      <b>Avatar 3D interactivo</b>
+      <p>Bot corporativo en 3D renderizado en el navegador (gíralo con el ratón).</p>
+    </a>
   </div>
 </section>
 
